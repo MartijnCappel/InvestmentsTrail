@@ -36,6 +36,7 @@ In `supabase/hunts/` staan importscripts, zoals [`verloren-turnster.sql`](supaba
 |---|---|
 | Meerdere organisatoren | *Settings → Organisers* (alleen voor de hoofdorganisator, de eerste code). Geef iemand een naam en een eigen code. Elke organisator heeft eigen speurtochten en een eigen actieve speurtocht, dus jullie kunnen tegelijk een speurtocht draaien zonder elkaar in de weg te zitten. Ze zien jouw speurtochten en kunnen die kopiëren, maar niet wijzigen. Met *Remove* gaan hun speurtochten naar jou |
 | Meerdere speurtochten | Tab *Hunts*. Je kunt meerdere speurtochten bewaren; er is er altijd één actief. Die bewerk je, en die spelen de teams. Teamcodes werken alleen voor de actieve speurtocht. *Create & open* maakt een lege nieuwe, *Copy* kopieert gebied, finish, punten en bonussen (zonder teams en voortgang), *Open* maakt een andere speurtocht actief. Wisselen kan niet zolang de actieve speurtocht live is |
+| Naam van de speurtocht | Klik op het potloodje naast de titel bovenaan, of op *Rename* bij een speurtocht in de tab *Hunts* |
 | Gebied kiezen | *Select area*, tik twee hoeken aan |
 | Punt toevoegen | *Add point* en tik op de kaart. Kleur = type: blauw = vraag, oranje = opdracht, roze = activiteit |
 | Punt verplaatsen | Sleep de pin |

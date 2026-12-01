@@ -765,6 +765,11 @@ begin
     perform _bump();
     return jsonb_build_object('ok', true, 'id', new_id);
 
+  elsif p_action = 'hunt_rename' then
+    if nullif(trim(p->>'title'), '') is null then raise exception 'title_empty'; end if;
+    update hunts set title = left(trim(p->>'title'), 60) where id = (p->>'id')::uuid and admin_id = a;
+    if not found then raise exception 'not_yours'; end if;
+
   elsif p_action = 'hunt_delete' then
     if (p->>'id')::uuid = h then raise exception 'hunt_active'; end if;
     if (p->>'id')::uuid in (select active_hunt from admins where active_hunt is not null) then raise exception 'hunt_in_use'; end if;

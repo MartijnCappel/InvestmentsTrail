@@ -234,3 +234,10 @@ img.ph{border-radius:10px;border:1px solid var(--line);object-fit:cover;backgrou
 .ordbtn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
 .ordbtn:disabled{opacity:.3;cursor:default}
 .ordbtn .icon{width:16px;height:16px}
+
+/* rename pencil next to the hunt title */
+.titlerow{display:flex;align-items:center;gap:6px;min-width:0}
+.titlerow h2{min-width:0}
+.pencil{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.pencil:hover{border-color:var(--line);color:var(--brand)}
+.pencil .icon{width:16px;height:16px}

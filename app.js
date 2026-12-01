@@ -90,6 +90,7 @@ const ERR = {
   not_yours:"That hunt belongs to another organiser. Copy it to use it yourself.",
   not_owner:"Only the main organiser can manage organisers.",
   not_self:"You can't remove yourself.",
+  title_empty:"Give the hunt a name.",
   hunt_active:"You can't delete the active hunt. Open another hunt first.",
   no_hunt:"That hunt no longer exists.",
 };
@@ -619,7 +620,7 @@ function renderAdminShell() {
   ui.screen = "admin"; stopGeo();
   app.innerHTML = `
     <header class="topbar">
-      <div class="ttl"><div class="eyebrow" id="a-who">Organiser</div><h2 id="a-title"></h2></div>
+      <div class="ttl"><div class="eyebrow" id="a-who">Organiser</div><div class="titlerow"><h2 id="a-title"></h2><button class="pencil" data-act="hunt-rename" aria-label="Rename this hunt" title="Rename this hunt"><svg viewBox="0 0 24 24" class="icon"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div></div>
       <span id="a-status" class="hide-sm"></span>
       <span id="a-statusbtn"></span>
       <button class="iconbtn" data-act="a-logout" aria-label="Log out">${I.out}</button>
@@ -885,13 +886,24 @@ function panelHunts(body) {
         <div class="muted" style="font-size:12.5px">${h.mine ? "" : `${esc(h.owner_name || "Organiser")} · `}${h.points} points · ${h.bonuses} bonus tasks · ${h.teams} teams · created ${date(h.created_at)}</div></div>
         <span class="statuspill st-${h.status}">${stLabel(h.status)}</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${!h.mine ? "" : h.active ? `<span class="chip" style="color:var(--brand);border-color:var(--brand)">Active — you're editing this one</span>` : `<button class="btn sm primary" data-act="hunt-open" data-id="${h.id}" ${live ? "disabled title=\"End the live hunt first\"" : ""}>Open</button>`}
-        <button class="btn sm" data-act="hunt-copy" data-id="${h.id}">${h.mine ? "Copy" : "Copy to my hunts"}</button><span style="flex:1"></span>${h.mine && !h.active ? `<button class="btn sm danger" data-act="hunt-del" data-id="${h.id}">Delete</button>` : ""}</div>
+        ${h.mine ? `<button class="btn sm" data-act="hunt-rename" data-id="${h.id}">Rename</button>` : ""}<button class="btn sm" data-act="hunt-copy" data-id="${h.id}">${h.mine ? "Copy" : "Copy to my hunts"}</button><span style="flex:1"></span>${h.mine && !h.active ? `<button class="btn sm danger" data-act="hunt-del" data-id="${h.id}">Delete</button>` : ""}</div>
     </div>`;
   const mine = (S.hunts || []).filter(h => h.mine), others = (S.hunts || []).filter(h => !h.mine);
   patch(ensure(body, "hu-list", `<div id="hu-list" class="list"></div>`), mine.map(card).join("") + (live ? `<p class="hint" style="margin:0">Your active hunt is live, so you can't open another one until you end it.</p>` : "")
     + (others.length ? `<h3 style="font-size:16px;margin-top:10px">Other organisers' hunts</h3><p class="hint" style="margin:0">You can't change these, but you can copy one to start from.</p>` + others.map(card).join("") : ""));
 }
 
+function openRename(id) {
+  const h = (S.hunts || []).find(x => x.id === id); if (!h) return;
+  openSheet(`<div class="sheet-h"><div class="t"><div class="eyebrow">Hunt</div><h2>Rename hunt</h2></div><button class="btn ghost sm" data-close>Close</button></div>
+    <form class="form" id="rn"><label>Name of the hunt<input id="rn-title" maxlength="60" required value="${esc(h.title)}" autofocus><small>${h.active ? "Teams see this name at the top of their screen." : "Teams see this name once you open the hunt."}</small></label>
+    <div class="actions"><button class="btn primary">Save name</button></div></form>`, sh => {
+    $("[data-close]", sh).onclick = closeSheet;
+    const inp = $("#rn-title", sh); inp.select && setTimeout(() => inp.select(), 50);
+    $("#rn", sh).onsubmit = async e => { e.preventDefault(); const title = inp.value.trim(); if (!title) return toast("Give the hunt a name.");
+      const r = await act({id, title}, "hunt_rename", "Name saved"); if (r.ok) { closeSheet(); if (ui.tab === "settings") renderAdminPanel(true); } };
+  });
+}
 function openOrgCode(id, name) {
   openSheet(`<div class="sheet-h"><div class="t"><div class="eyebrow">Organiser</div><h2>New code for ${esc(name)}</h2></div><button class="btn ghost sm" data-close>Close</button></div>
     <form class="form" id="oc"><label>New code<input id="oc-code" maxlength="24" autocomplete="off" placeholder="e.g. SANNE-2027" autofocus><small>Their old code stops working straight away.</small></label><div class="actions"><button class="btn primary">Save code</button></div></form>`, sh => {
@@ -956,6 +968,7 @@ document.addEventListener("click", async e => {
     case "org-del": if (armed(el, "Tap again — their hunts move to you")) act({id}, "org_delete", "Organiser removed"); break;
     case "org-code": openOrgCode(id, el.dataset.name); break;
     case "hunt-copy": act({id}, "hunt_copy", "Copy saved — open it to edit"); break;
+    case "hunt-rename": openRename(id || cfg().id); break;
     case "hunt-del": if (armed(el, "Tap again — deletes its teams and answers too")) act({id}, "hunt_delete", "Hunt deleted"); break;
     case "mode": setMode(el.dataset.mode); if (el.dataset.mode === "area" && !cfg().bbox) amap.setView([52.2, 5.3], 7); break;
     case "edit-point": openPointEditor(id); break;
