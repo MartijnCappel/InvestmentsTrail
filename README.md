@@ -1,4 +1,11 @@
-# The Escape Trail
+# Team Games
+
+Startscherm met alle games: `https://martijncappel.github.io/InvestmentsTrail/`
+
+- `index.html` + `games.js`: het startscherm. **Een game toevoegen:** kopieer in [`games.js`](games.js) een blok, pas naam, korte omschrijving, link, icoon en kleuren aan en sla op.
+- `trail/`: The Escape Trail (de speurtocht), te openen via het startscherm of direct op `…/InvestmentsTrail/trail/`.
+
+## The Escape Trail
 
 Speurtocht-app (in het Engels). Elk team begint bij een eigen startpunt en loopt de punten daarna op volgorde af. Het ziet steeds alleen het eerstvolgende punt. De opdracht van een punt gaat pas open als het team binnen 15 meter staat.
 
@@ -16,14 +23,14 @@ Het script maakt de tabellen, de foto-opslag (bucket `photos`) en de beveiliging
 
 ### 2. App koppelen aan Supabase
 1. Ga in Supabase naar **Project Settings → API**.
-2. Zet de **Project URL** en de **anon public** key in [`config.js`](config.js).
+2. Zet de **Project URL** en de **anon public** key in [`trail/config.js`](trail/config.js).
 
 De anon key is bedoeld voor browsers en mag publiek staan. Zet hier **nooit** de `service_role` key.
 
 ### 3. GitHub Pages aanzetten
 1. Ga in de repository naar **Settings → Pages**.
 2. Kies bij *Source* **Deploy from a branch**, met branch `main` en map `/ (root)`.
-3. Na een minuut staat de app op `https://martijncappel.github.io/InvestmentsTrail/`.
+3. Na een minuut staat het startscherm op `https://martijncappel.github.io/InvestmentsTrail/` en de speurtocht op `…/InvestmentsTrail/trail/`.
 
 ### Een kant-en-klare speurtocht importeren
 In `supabase/hunts/` staan importscripts, zoals [`verloren-turnster.sql`](supabase/hunts/verloren-turnster.sql) en [`laatste-code-gustav.sql`](supabase/hunts/laatste-code-gustav.sql). Draai zo'n script in de SQL Editor (na `setup.sql`). De speurtocht verschijnt dan in de app onder *Hunts*; klik op *Open* om hem actief te maken.

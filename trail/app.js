@@ -272,7 +272,7 @@ function renderLogin(err = "") {
       <div class="err" role="alert">${esc(err)}</div>
       <button class="btn primary big" id="login-go">Start</button>
     </form>
-    <button type="button" class="btn ghost" data-act="info" style="justify-self:start;padding-left:0">${I.info} How the hunt works</button>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-act="info" style="padding-left:0">${I.info} How the hunt works</button><a class="btn ghost" href="../" style="padding-right:0">← All games</a></div>
     <div class="legend"><span class="chip"><i class="dot" style="background:${KINDS.question.c}"></i>Question</span><span class="chip"><i class="dot" style="background:${KINDS.assignment.c}"></i>Assignment</span><span class="chip"><i class="dot" style="background:${KINDS.activity.c}"></i>Activity</span><span class="chip"><i class="dot" style="background:${GOLD}"></i>Bonus</span></div>
   </div></div>`;
   const inp = $("#code");
