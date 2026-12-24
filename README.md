@@ -3,6 +3,7 @@
 Startscherm met alle games: `https://martijncappel.github.io/InvestmentsTrail/`
 
 - `index.html` + `games.js`: het startscherm. **Een game toevoegen:** kopieer in [`games.js`](games.js) een blok, pas naam, korte omschrijving, link, icoon en kleuren aan en sla op.
+- `kerstbanaan/`: Operatie Kerstbanaan, een coöperatieve kerst-escaperoom voor één laptop (regiekamer) en vier teamtelefoons. Eenmalig instellen: draai [`supabase/kerstbanaan.sql`](supabase/kerstbanaan.sql) in de Supabase SQL Editor (zelfde project als de speurtocht).
 - `trail/`: The Escape Trail (de speurtocht), te openen via het startscherm of direct op `…/InvestmentsTrail/trail/`.
 
 ## The Escape Trail

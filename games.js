@@ -4,7 +4,7 @@
 //   name     — shown under the icon
 //   tagline  — one short line about the game
 //   url      — where the game lives (a folder in this site like "trail/", or a full https:// address)
-//   icon     — one of: compass, vault, key, puzzle, map, star, flag, lock, trophy
+//   icon     — one of: compass, vault, banana, key, puzzle, map, star, flag, lock, trophy
 //   colors   — two colours for the icon background [top, bottom]
 //   players  — optional, e.g. "Teams · 60 min"
 window.HUB = {
@@ -26,6 +26,14 @@ window.HUB = {
       icon: "vault",
       colors: ["#2A9D6E", "#0B5B47"],
       players: "Teams · 15 min",
+    },
+    {
+      name: "Operatie Kerstbanaan",
+      tagline: "Kerst-escaperoom: haal Vader Banaan samen terug uit Barabara. Eén laptop, vier telefoons.",
+      url: "kerstbanaan/",
+      icon: "banana",
+      colors: ["#E0344A", "#7A1222"],
+      players: "4 teams · 60 min",
     },
   ],
 };
