@@ -80,3 +80,15 @@ Het klassieke groepsspel, digitaal: één groot scherm voor de verteller, elke s
 - Rollen zijn geheim: ze staan alleen in de database en de telefoon krijgt alleen te zien wat die speler mag weten.
 
 Database: tabellen `ww_*` in hetzelfde Supabase-project als Kerstbanaan (script: `supabase/weerwolven.sql`, mag opnieuw gedraaid worden). Oude spellen worden na 3 dagen vanzelf opgeruimd.
+
+## Quiz van 2026
+
+Een quiz met 41 meerkeuzevragen over 2026 (sport, nieuws, muziek, Zandvoort, Suriname, Hoofddorp). Staat op `quiz2026/`.
+
+- De **quizmaster** opent de game op een laptop of beamer; spelers scannen de QR-code en vullen hun naam in.
+- Instellingen: aantal vragen (10/15/20/alles), tijd per vraag (15/20/30 sec) en welke onderwerpen.
+- Punten: goed = 500 + tot 500 extra voor snelheid. Als de tijd om is of iedereen heeft geantwoord, toont het scherm het goede antwoord, een weetje en de tussenstand.
+- Hulpje: vanaf vraag 2 krijgt wie onderaan staat maar 2 keuzes; bij 5+ spelers krijgt de op één na laagste score er 3 (alleen als er minstens 3 verschillende scores zijn).
+- Vragen toevoegen of aanpassen: in `supabase/quiz2026.sql` onderaan (elke vraag heeft een unieke `qkey`), en het script opnieuw draaien.
+
+Database: tabellen `qz_*` in hetzelfde Supabase-project als Kerstbanaan en Weerwolven. De goede antwoorden staan alleen in de database.

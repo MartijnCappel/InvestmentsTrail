@@ -4,7 +4,7 @@
 //   name     — shown under the icon
 //   tagline  — one short line about the game
 //   url      — where the game lives (a folder in this site like "trail/", or a full https:// address)
-//   icon     — one of: compass, vault, banana, wolf, key, puzzle, map, star, flag, lock, trophy
+//   icon     — one of: compass, vault, banana, wolf, quiz, key, puzzle, map, star, flag, lock, trophy
 //   colors   — two colours for the icon background [top, bottom]
 //   players  — optional, e.g. "Teams · 60 min"
 window.HUB = {
@@ -42,6 +42,14 @@ window.HUB = {
       icon: "wolf",
       colors: ["#5B3FA8", "#1E1440"],
       players: "6–24 spelers · 30–60 min",
+    },
+    {
+      name: "Quiz van 2026",
+      tagline: "Gekke en verrassende vragen over 2026: sport, nieuws, muziek, Zandvoort, Suriname en Hoofddorp. Iedereen speelt mee op zijn telefoon.",
+      url: "quiz2026/",
+      icon: "quiz",
+      colors: ["#FF7A33", "#E0337A"],
+      players: "1–60 spelers · 15 min",
     },
   ],
 };
