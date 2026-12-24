@@ -8,8 +8,8 @@ const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const app = $("#app");
 const K = window.KB, T = K.teams;
 
-const CFG = window.TRAIL_CONFIG || {};
-if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) { app.innerHTML = `<div class="center"><div><h2>Nog niet gekoppeld</h2><p class="muted">Vul de Supabase-gegevens in trail/config.js in.</p></div></div>`; return; }
+const CFG = window.KB_CONFIG || {};
+if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) { app.innerHTML = `<div class="center"><div><h2>Nog niet gekoppeld</h2><p class="muted">Vul de Supabase-gegevens in kerstbanaan/config.js in.</p></div></div>`; return; }
 const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {auth:{persistSession:false}});
 
 /* ---------- session ---------- */

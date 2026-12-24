@@ -1,5 +1,5 @@
 -- =====================================================================
---  Operatie Kerstbanaan — database (same Supabase project as the trail)
+--  Operatie Kerstbanaan — database (lives in the "Lost Strategy" Supabase project; already set up)
 --  Paste into Supabase → SQL Editor → Run. Safe to run again.
 --
 --  * kb_games holds one row per game session (a 4-letter code). It holds
