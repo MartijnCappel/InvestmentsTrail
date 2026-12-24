@@ -295,12 +295,11 @@ function player() {
     main = `<div class="card stack" style="text-align:center"><div class="big-emoji">${won ? "🏆" : "🌑"}</div>
       <h2 style="font-size:32px">${s.winner === "wolven" ? "De weerwolven winnen!" : "Het dorp wint!"}</h2>
       <p style="margin:0;font-weight:800">${won ? "Jij hoort bij de winnaars." : "Helaas, jouw kant heeft verloren."}</p>
-      <div class="players" style="justify-content:center">${s.players.map(p => `<span class="chip ${p.role === "weerwolf" ? "wolf" : ""}">${esc(p.name)} <span class="r">${esc(roleName(p.role))}</span></span>`).join("")}</div>
+      <div class="stack" style="text-align:left">${rolesList(s.players)}</div>
       <p class="muted" style="margin:0">Wacht op de verteller voor een nieuw potje.</p></div>`;
   } else if (!me.alive) {
     main = `<div class="dead-banner">Je bent dood. Je mag blijven meekijken, maar zeg niets meer, ook niet met je gezicht!</div>
-      <div class="card"><span class="phase">${esc(phaseLabel(s))}</span><h3 style="font-size:18px;margin:8px 0 10px">Wie is wie</h3>
-      <div class="players">${s.players.map(p => `<span class="chip ${p.alive ? "" : "dead"} ${p.role === "weerwolf" ? "wolf" : ""}">${esc(p.name)} <span class="r">${esc(roleName(p.role))}</span></span>`).join("")}</div></div>`;
+      <div class="card stack"><span class="phase">${esc(phaseLabel(s))}</span><h3 style="font-size:22px;margin:0">Wie is wie</h3>${rolesList(s.players)}</div>`;
   } else if (s.phase === "night") {
     if (me.role === "weerwolf") {
       const victims = others.filter(p => p.role !== "weerwolf");
@@ -328,7 +327,8 @@ function player() {
         <button class="btn ${choice.extra === "skip" ? "primary" : "ghost"} block" data-a="act" data-kind="witch" data-extra="skip">Niets doen</button>
         ${choice.extra ? `<p class="muted" style="margin:0">Je keuze is doorgegeven. Je kunt nog wisselen tot de verteller verdergaat.</p>` : ""}</div>`;
     } else {
-      main = waitCard(`Nacht ${s.round}`, "De nacht is nog niet voorbij…", "Blijf naar je eigen scherm kijken.");
+      main = `<div class="card stack"><span class="phase">Nacht ${s.round}</span><h2 style="font-size:28px">Wie vind jij verdacht?</h2>
+        <p class="muted" style="margin:0">De heks is aan het werk. Tik ook nu iemand aan, zodat niemand kan zien wie de heks is. Jouw keuze heeft geen gevolgen.</p>${pick(others, "wdummy", mine("wdummy").target)}</div>`;
     }
   } else if (s.phase === "day") {
     main = `<div class="card stack"><span class="phase">Dag ${s.round}</span><h2 style="font-size:28px">Het dorp wordt wakker</h2>
@@ -350,6 +350,13 @@ function player() {
       <div id="rolecard" hidden style="margin-top:10px">${roleCard(me.role)}</div></div>
     ${main}
   </div>`;
+}
+function rolesList(players) {
+  return ["weerwolf", "ziener", "heks", "jager", "burger"].map(r => {
+    const ps = players.filter(p => p.role === r); if (!ps.length) return "";
+    return `<div class="rolegroup ${r === "weerwolf" ? "wolf" : ""}"><span class="ricon">${icon(r, 34)}</span><div><b>${esc(ps.length > 1 ? ({weerwolf:"Weerwolven", burger:"Burgers"}[r] || roleName(r)) : roleName(r))}</b>
+      <div class="rnames">${ps.map(p => `<span class="${p.alive ? "" : "gone"}">${esc(p.name)}${p.alive ? "" : " †"}</span>`).join("")}</div></div></div>`;
+  }).join("");
 }
 function phaseLabel(s) { return {night:`Nacht ${s.round}`, witch:`Nacht ${s.round}`, day:`Dag ${s.round}`, vote:`Dag ${s.round} · stemming`, verdict:`Dag ${s.round} · uitslag`, hunter:"De jager"}[s.phase] || ""; }
 function waitCard(phase, title, text) { return `<div class="card stack" style="text-align:center;padding:30px"><span class="phase">${esc(phase)}</span><div class="moon" style="width:60px;height:60px"></div><h2 style="font-size:26px">${esc(title)}</h2><p class="muted" style="margin:0">${esc(text)}</p></div>`; }

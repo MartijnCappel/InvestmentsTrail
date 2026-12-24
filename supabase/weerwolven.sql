@@ -41,7 +41,7 @@ create index if not exists ww_players_game on public.ww_players (game_id);
 create table if not exists public.ww_actions (
   game_id uuid not null references public.ww_games(id) on delete cascade,
   round   int  not null,
-  kind    text not null,           -- wolf seer witch vote dummy hunter
+  kind    text not null,           -- wolf seer witch vote dummy wdummy hunter
   actor   uuid not null references public.ww_players(id) on delete cascade,
   target  uuid,
   extra   text,
@@ -246,6 +246,7 @@ begin
       when 'seer'  then g.phase = 'night' and me.role = 'ziener' and p_target is not null and p_target <> me.id
                         and not exists (select 1 from ww_actions a where a.game_id = g.id and a.round = g.round and a.kind = 'seer' and a.actor = me.id)
       when 'dummy' then g.phase = 'night'
+      when 'wdummy' then g.phase = 'witch' and me.role <> 'heks'
       when 'witch' then g.phase = 'witch' and me.role = 'heks' and (
                           (p_extra = 'save' and g.witch_save and g.night_victim is not null)
                        or (p_extra = 'kill' and g.witch_kill and p_target is not null and p_target <> me.id)

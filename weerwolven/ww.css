@@ -121,3 +121,9 @@ label.lbl{font-weight:700;font-size:14px;color:var(--muted);display:block;margin
 .dead-banner{background:#3a1820;border:1px solid var(--blood);border-radius:14px;padding:12px 14px;font-weight:700}
 .result{border:2px solid var(--amber);border-radius:16px;padding:16px;text-align:center;background:#2a2213}
 .result.wolf{border-color:var(--blood);background:#2e1219}
+.rolegroup{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line)}
+.rolegroup.wolf{border-color:var(--blood);background:#3a1820}
+.rolegroup b{font-size:18px;color:var(--moon)}
+.ricon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.rnames{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px;font-weight:700;font-size:17px}
+.rnames .gone{color:var(--muted);text-decoration:line-through}
