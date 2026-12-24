@@ -390,7 +390,7 @@ begin
     'mine', coalesce(mine, '{}'), 'seer', seer, 'wolves', wolves, 'witch', witch, 'progress', progress,
     'players', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'alive', p.alive,
         'role', case when host or g.phase = 'end' or not p.alive or p.id = me.id
-                       or (me.role = 'weerwolf' and p.role = 'weerwolf') or (me.id is not null and not me.alive)
+                       or (me.role = 'weerwolf' and p.role = 'weerwolf')
                      then p.role end) order by p.joined_at)
       from ww_players p where p.game_id = g.id), '[]')
   );

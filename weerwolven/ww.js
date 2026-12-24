@@ -299,7 +299,7 @@ function player() {
       <p class="muted" style="margin:0">Wacht op de verteller voor een nieuw potje.</p></div>`;
   } else if (!me.alive) {
     main = `<div class="dead-banner">Je bent dood. Je mag blijven meekijken, maar zeg niets meer, ook niet met je gezicht!</div>
-      <div class="card stack"><span class="phase">${esc(phaseLabel(s))}</span><h3 style="font-size:22px;margin:0">Wie is wie</h3>${rolesList(s.players)}</div>`;
+      <div class="card stack"><span class="phase">${esc(phaseLabel(s))}</span><h3 style="font-size:22px;margin:0">Wat bekend is</h3><p class="muted" style="margin:0">Je ziet alleen de rollen van wie al dood is. De rest blijft geheim, ook voor jou.</p>${rolesList(s.players)}</div>`;
   } else if (s.phase === "night") {
     if (me.role === "weerwolf") {
       const victims = others.filter(p => p.role !== "weerwolf");
@@ -356,7 +356,8 @@ function rolesList(players) {
     const ps = players.filter(p => p.role === r); if (!ps.length) return "";
     return `<div class="rolegroup ${r === "weerwolf" ? "wolf" : ""}"><span class="ricon">${icon(r, 34)}</span><div><b>${esc(ps.length > 1 ? ({weerwolf:"Weerwolven", burger:"Burgers"}[r] || roleName(r)) : roleName(r))}</b>
       <div class="rnames">${ps.map(p => `<span class="${p.alive ? "" : "gone"}">${esc(p.name)}${p.alive ? "" : " †"}</span>`).join("")}</div></div></div>`;
-  }).join("");
+  }).join("") + (players.some(p => !p.role) ? `<div class="rolegroup"><span class="ricon" style="font-size:24px;font-weight:800;color:var(--muted)">?</span><div><b>Nog geheim</b>
+      <div class="rnames">${players.filter(p => !p.role).map(p => `<span>${esc(p.name)}</span>`).join("")}</div></div></div>` : "");
 }
 function phaseLabel(s) { return {night:`Nacht ${s.round}`, witch:`Nacht ${s.round}`, day:`Dag ${s.round}`, vote:`Dag ${s.round} · stemming`, verdict:`Dag ${s.round} · uitslag`, hunter:"De jager"}[s.phase] || ""; }
 function waitCard(phase, title, text) { return `<div class="card stack" style="text-align:center;padding:30px"><span class="phase">${esc(phase)}</span><div class="moon" style="width:60px;height:60px"></div><h2 style="font-size:26px">${esc(title)}</h2><p class="muted" style="margin:0">${esc(text)}</p></div>`; }

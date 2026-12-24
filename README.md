@@ -77,7 +77,7 @@ Het klassieke groepsspel, digitaal: één groot scherm voor de verteller, elke s
 - De verteller kiest het aantal weerwolven en of de ziener, heks en jager meedoen, en deelt de rollen uit. Elke speler ziet zijn rol door de knop op zijn telefoon ingedrukt te houden.
 - Het scherm geeft per fase de tekst om voor te lezen en laat zien wie al klaar is. De verteller klikt steeds op de grote knop om door te gaan.
 - 's Nachts tikt iedereen iemand aan (ook spelers zonder nachtactie), zodat niemand kan zien wie echt iets doet.
-- Rollen zijn geheim: ze staan alleen in de database en de telefoon krijgt alleen te zien wat die speler mag weten.
+- Rollen zijn geheim: ze staan alleen in de database en de telefoon krijgt alleen te zien wat die speler mag weten. Ook wie af is, ziet alleen de rollen van spelers die al dood zijn.
 
 Database: tabellen `ww_*` in hetzelfde Supabase-project als Kerstbanaan (script: `supabase/weerwolven.sql`, mag opnieuw gedraaid worden). Oude spellen worden na 3 dagen vanzelf opgeruimd.
 
