@@ -4,7 +4,7 @@
 //   name     — shown under the icon
 //   tagline  — one short line about the game
 //   url      — where the game lives (a folder in this site like "trail/", or a full https:// address)
-//   icon     — one of: compass, vault, banana, key, puzzle, map, star, flag, lock, trophy
+//   icon     — one of: compass, vault, banana, wolf, key, puzzle, map, star, flag, lock, trophy
 //   colors   — two colours for the icon background [top, bottom]
 //   players  — optional, e.g. "Teams · 60 min"
 window.HUB = {
@@ -34,6 +34,14 @@ window.HUB = {
       icon: "banana",
       colors: ["#E0344A", "#7A1222"],
       players: "4 teams · 60 min",
+    },
+    {
+      name: "Weerwolven",
+      tagline: "Het klassieke groepsspel: wie van jullie is stiekem een weerwolf? Eén groot scherm, elke speler een telefoon.",
+      url: "weerwolven/",
+      icon: "wolf",
+      colors: ["#5B3FA8", "#1E1440"],
+      players: "6–24 spelers · 30–60 min",
     },
   ],
 };

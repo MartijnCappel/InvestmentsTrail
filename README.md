@@ -68,3 +68,15 @@ In `supabase/hunts/` staan importscripts, zoals [`verloren-turnster.sql`](supaba
 - **GPS-nauwkeurigheid:** tussen hoge gebouwen wijkt GPS vaak 10 tot 30 meter af. De app rekent daarom tot 20 m van de onnauwkeurigheid mee. Lukt het toch niet, ontgrendel het punt dan met de hand.
 - **Beveiliging:** de opdrachten, de finish en de juiste antwoorden worden pas door de server meegestuurd als dat mag. Wel is de locatie die een telefoon doorgeeft te vervalsen voor wie technisch handig is. Voor een teamuitje is dat acceptabel.
 - **Opslag van foto's:** foto's worden verkleind tot maximaal 1600 px en staan in de Supabase-bucket `photos`. Iedereen met de link van een foto kan die bekijken; de links zijn niet te raden.
+
+## Weerwolven
+
+Het klassieke groepsspel, digitaal: één groot scherm voor de verteller, elke speler een eigen telefoon. Staat op `weerwolven/`.
+
+- **Verteller** opent de game op een laptop of beamer en kiest *Ik ben de verteller*. Spelers scannen de QR-code of vullen de 4-letterige code in.
+- De verteller kiest het aantal weerwolven en of de ziener, heks en jager meedoen, en deelt de rollen uit. Elke speler ziet zijn rol door de knop op zijn telefoon ingedrukt te houden.
+- Het scherm geeft per fase de tekst om voor te lezen en laat zien wie al klaar is. De verteller klikt steeds op de grote knop om door te gaan.
+- 's Nachts tikt iedereen iemand aan (ook spelers zonder nachtactie), zodat niemand kan zien wie echt iets doet.
+- Rollen zijn geheim: ze staan alleen in de database en de telefoon krijgt alleen te zien wat die speler mag weten.
+
+Database: tabellen `ww_*` in hetzelfde Supabase-project als Kerstbanaan (script: `supabase/weerwolven.sql`, mag opnieuw gedraaid worden). Oude spellen worden na 3 dagen vanzelf opgeruimd.
