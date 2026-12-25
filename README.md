@@ -92,3 +92,16 @@ Een quiz met 41 meerkeuzevragen over 2026 (sport, nieuws, muziek, Zandvoort, Sur
 - Vragen toevoegen of aanpassen: in `supabase/quiz2026.sql` onderaan (elke vraag heeft een unieke `qkey`), en het script opnieuw draaien.
 
 Database: tabellen `qz_*` in hetzelfde Supabase-project als Kerstbanaan en Weerwolven. De goede antwoorden staan alleen in de database.
+
+## Detective
+
+"Moord in sporthal De Kolk": een AI-detective voor 2 rechercheurs (~45 min). Staat op `detective/`.
+
+- **Hoofdscherm** (laptop/tv): QR-code, briefing met beelden en geluid, daarna live updates, getoonde bewijsstukken (foto's, bewakingsvideo), live verhoren, verdachtenbord en timer.
+- **Twee telefoons:** de *Analist* (logboeken, passen, camera's, forensisch) en de *Ondervrager* (getuigen, chats, e-mail, administratie). Elk ziet alleen zijn eigen bewijs.
+- **Verhoren:** spelers typen vrij; Claude speelt de verdachte. Een doorbraak komt alleen als het juiste bewijsstuk wordt voorgelegd (dat beslist de database, niet de AI). Doorbraken leveren nieuw bewijs op, soms bij de andere rechercheur.
+- **Het slot:** beide rechercheurs drukken op "dossier openen" en leggen tegelijk drie koppelingen vast (dader, bewijs, rol zaalbeheerder). Drie pogingen. Daarna schrijft de AI een eindrapport.
+- **Oplossing (spoiler):** de onbekende huurder ("R. Dekker – Iron Core Bootcamp") is de dader; het frauduleuze huurcontract; zaalbeheerder Henk is medeplichtig aan de doofpot.
+
+Techniek: tabellen `dt_*` in het Lost Strategy-project (`supabase/detective.sql`), Edge Function `detective` (`supabase/functions/detective/index.ts`).
+**AI aanzetten:** zet in Supabase bij *Edge Functions → Secrets* het geheim `ANTHROPIC_API_KEY`. Optioneel `DETECTIVE_MODEL` (standaard `claude-haiku-5-5`). Zonder sleutel antwoorden verdachten met uitgeschreven standaardteksten.

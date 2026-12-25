@@ -4,7 +4,7 @@
 //   name     — shown under the icon
 //   tagline  — one short line about the game
 //   url      — where the game lives (a folder in this site like "trail/", or a full https:// address)
-//   icon     — one of: compass, vault, banana, wolf, quiz, key, puzzle, map, star, flag, lock, trophy
+//   icon     — one of: compass, vault, banana, wolf, quiz, magnifier, key, puzzle, map, star, flag, lock, trophy
 //   colors   — two colours for the icon background [top, bottom]
 //   players  — optional, e.g. "Teams · 60 min"
 window.HUB = {
@@ -50,6 +50,14 @@ window.HUB = {
       icon: "quiz",
       colors: ["#FF7A33", "#E0337A"],
       players: "1–60 spelers · 15 min",
+    },
+    {
+      name: "Detective",
+      tagline: "Moord in sporthal De Kolk: twee rechercheurs, elk met eigen bewijs, verhoren AI-verdachten. Hoofdscherm met updates, beelden en geluid.",
+      url: "detective/",
+      icon: "magnifier",
+      colors: ["#3A4150", "#0E1116"],
+      players: "2 rechercheurs · 45 min",
     },
   ],
 };
