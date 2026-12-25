@@ -2,39 +2,92 @@
 "use strict";
 window.DTMedia = (() => {
   // ---------- pictures ----------
+  // ---------- storybook style for the Sprookjesbos case: warm paper, ink outlines, little towers and cottages ----------
+  const INK = "#3a2716";
+  const sbDefs = (id) => `<defs>
+      <filter id="paper${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+      <filter id="wob${id}"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <radialGradient id="vig${id}" cx="50%" cy="50%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1a0c" stop-opacity=".45"/></radialGradient>
+    </defs>`;
+  const sbFrame = (id) => `<rect width="800" height="450" fill="url(#vig${id})"/><rect x="6" y="6" width="788" height="438" fill="none" stroke="${INK}" stroke-width="3" opacity=".7"/>`;
+  const tower = (x, y, s, roof = "#b5412e", wall = "#efe2c4") => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round">
+      <rect x="-14" y="-60" width="28" height="60" fill="${wall}"/><path d="M-19 -60 L0 -102 L19 -60 Z" fill="${roof}"/><path d="M0 -102 V-114 L12 -109 L0 -105" fill="#d9a441"/>
+      <rect x="-5" y="-48" width="10" height="14" rx="5" fill="#4a3a2a"/><path d="M-14 -20 H14 M-14 -40 H-6 M6 -40 H14" stroke-width="1" opacity=".5"/></g>`;
+  const cottage = (x, y, s, roof = "#8f4a2b") => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round">
+      <rect x="-30" y="-36" width="60" height="36" fill="#f1e4c6"/><path d="M-30 -36 L-10 -18 M-30 -18 L-10 -36 M10 -36 V0 M-30 -18 H30" stroke-width="1.6" fill="none"/>
+      <path d="M-38 -34 Q0 -78 38 -34 Z" fill="${roof}"/><path d="M-26 -46 Q0 -70 26 -46" fill="none" stroke-width="1" opacity=".6"/>
+      <rect x="14" y="-22" width="12" height="22" rx="6" fill="#5b3a1e"/><rect x="-24" y="-30" width="11" height="10" fill="#f2c94c"/><rect x="18" y="-62" width="7" height="14" fill="#8a7a6a"/></g>`;
+  const ltree = (x, y, s, c = "#4f7a3a") => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2.2"><path d="M-4 0 Q-2 -30 -6 -40 L6 -40 Q2 -30 4 0 Z" fill="#6b4a2c"/><path d="M0 -96 C26 -96 34 -74 26 -60 C38 -50 26 -32 6 -38 C-2 -30 -26 -32 -28 -48 C-40 -60 -28 -80 -14 -82 C-12 -92 -6 -96 0 -96 Z" fill="${c}"/><path d="M-12 -66 q6 -6 12 0 M6 -54 q6 -6 12 0" fill="none" stroke-width="1.2" opacity=".6"/></g>`;
+  const pine = (x, y, s, c = "#35583a") => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2"><rect x="-3" y="-12" width="6" height="12" fill="#6b4a2c"/><path d="M0 -90 L18 -52 L9 -54 L24 -12 L-24 -12 L-9 -54 L-18 -52 Z" fill="${c}"/></g>`;
+  const shroom = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="2"><path d="M-7 0 Q-8 -14 -5 -20 L5 -20 Q8 -14 7 0 Z" fill="#f4ead6"/><path d="M-24 -18 C-22 -42 22 -42 24 -18 Q0 -12 -24 -18 Z" fill="#c2312f"/><g fill="#fff" stroke="none"><circle cx="-10" cy="-28" r="3.5"/><circle cx="7" cy="-32" r="3"/><circle cx="14" cy="-22" r="2.5"/><circle cx="-16" cy="-20" r="2"/></g></g>`;
+  const hill = (d, fill) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const label = (text, y = 58, size = 30) => `<g><path d="M${400 - text.length * size * .34 - 34} ${y - size + 2} H${400 + text.length * size * .34 + 34} l-14 ${size * .55} l14 ${size * .55} H${400 - text.length * size * .34 - 34} l14 ${-size * .55} Z" fill="#f3e6c6" stroke="${INK}" stroke-width="2.4"/><text x="400" y="${y + 6}" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="${size}" fill="${INK}">${text}</text></g>`;
+
   const scenes = {
-    sprookjesbos: `<svg viewBox="0 0 800 450" role="img" aria-label="Een mistig sprookjesbos bij dageraad, met paddenstoelen en een kronkelpad">
-      <defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset=".7" stop-color="#4b4a6b"/><stop offset="1" stop-color="#8d7a8f"/></linearGradient></defs>
-      <rect width="800" height="450" fill="url(#fsky)"/>
-      ${Array.from({length: 9}, (_, i) => `<path d="M${i * 100 - 20} 360 L${i * 100 + 40} ${90 + (i % 3) * 30} L${i * 100 + 100} 360 Z" fill="#1d2b25" opacity="${.55 + (i % 2) * .2}"/>`).join("")}
-      ${Array.from({length: 7}, (_, i) => `<rect x="${30 + i * 120}" y="150" width="${14 + (i % 2) * 8}" height="230" fill="#22191a"/>`).join("")}
-      <path d="M330 450 C380 400 300 360 400 330 C480 305 430 290 470 270" stroke="#c8b79a" stroke-width="44" fill="none" opacity=".75"/>
-      <rect y="300" width="800" height="70" fill="#e5e7eb" opacity=".22"/><rect y="260" width="800" height="40" fill="#e5e7eb" opacity=".12"/>
-      ${[[140, 380, 1], [210, 395, .7], [640, 385, 1.2], [700, 400, .8]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-6" y="-4" width="12" height="22" rx="4" fill="#f5f0e6"/><path d="M-26 -2 C-24 -28 24 -28 26 -2 Z" fill="#c2312f"/><circle cx="-10" cy="-12" r="3.5" fill="#fff"/><circle cx="8" cy="-16" r="3" fill="#fff"/><circle cx="14" cy="-6" r="2.5" fill="#fff"/></g>`).join("")}
-      <g transform="translate(560 180)"><circle r="10" fill="#e8d9b5"/><circle cx="-4" cy="-2" r="3" fill="#1f2937"/><circle cx="4" cy="-2" r="3" fill="#1f2937"/><path d="M-12 -8 L-6 -14 M12 -8 L6 -14" stroke="#e8d9b5" stroke-width="3"/></g>
-      <text x="400" y="70" fill="#f3e9d2" font-family="Special Elite,Courier New,monospace" font-size="30" text-anchor="middle">Sprookjesbos · 06:40</text>
+    sprookjesbos: `<svg viewBox="0 0 800 450" role="img" aria-label="Een sprookjesachtig landschap in de vroege ochtend: glooiende heuvels met torentjes, huisjes, bomen, paddenstoelen en een kronkelpad, met wat mist">
+      ${sbDefs("a")}<g filter="url(#papera)">
+      <defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7f9a"/><stop offset=".55" stop-color="#e9c9a1"/><stop offset="1" stop-color="#f3e2c0"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#sbsky)"/>
+      <circle cx="660" cy="80" r="26" fill="#f6ecd2" stroke="${INK}" stroke-width="2"/><circle cx="672" cy="74" r="24" fill="#8e95a8"/>
+      ${hill("M0 210 Q120 150 230 190 Q330 120 430 180 Q560 110 680 170 Q750 150 800 175 V450 H0 Z", "#9fb07a")}
+      ${tower(300, 165, .8, "#3f5f9a")}${tower(330, 172, .6)}${tower(560, 140, .9)}${tower(590, 150, .65, "#3f5f9a")}${tower(118, 175, .55)}
+      ${pine(200, 190, .7)}${pine(225, 195, .55)}${pine(470, 170, .7)}${pine(700, 172, .75)}${pine(730, 176, .6)}
+      ${hill("M0 300 Q140 230 290 270 Q420 220 520 268 Q650 215 800 250 V450 H0 Z", "#7c9b56")}
+      ${cottage(150, 282, .9)}${cottage(640, 262, .8, "#6b3d2a")}${ltree(80, 300, .9)}${ltree(250, 278, .8, "#5f8a3e")}${ltree(560, 270, .85)}${ltree(740, 262, .9, "#5f8a3e")}
+      ${hill("M0 370 Q200 320 400 352 Q600 320 800 350 V450 H0 Z", "#5f7f45")}
+      <path d="M320 450 C380 410 330 380 410 356 C470 338 440 318 480 300" stroke="${INK}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="M320 450 C380 410 330 380 410 356 C470 338 440 318 480 300" stroke="#d9c095" stroke-width="45" fill="none" stroke-linecap="round"/>
+      ${shroom(140, 410, 1.1)}${shroom(200, 425, .8)}${shroom(620, 412, 1.2)}${shroom(690, 430, .85)}${ltree(40, 450, 1.4, "#46703a")}${ltree(770, 450, 1.5, "#46703a")}
+      <g opacity=".55"><path d="M0 330 Q200 310 400 330 T800 325 V352 Q600 340 400 352 T0 350 Z" fill="#f6f1e6"/><path d="M0 255 Q250 240 500 258 T800 250 V268 Q550 262 300 270 T0 270 Z" fill="#f6f1e6" opacity=".8"/></g>
+      <g transform="translate(520 228)" stroke="${INK}" stroke-width="1.6"><ellipse rx="11" ry="13" fill="#8a6a4a"/><circle cx="-4" cy="-4" r="4" fill="#f6ecd2"/><circle cx="4" cy="-4" r="4" fill="#f6ecd2"/><circle cx="-4" cy="-4" r="1.6" fill="${INK}"/><circle cx="4" cy="-4" r="1.6" fill="${INK}"/></g>
+      ${label("Het Sprookjesbos · 06:40")}
+      </g>${sbFrame("a")}
     </svg>`,
-    briefje: `<svg viewBox="0 0 800 450" role="img" aria-label="Het briefje bij de Wensput, met paarse inkt en de afdruk van een glitterhoesje">
-      <rect width="800" height="450" fill="#3a4a3f"/>
-      <ellipse cx="160" cy="380" rx="140" ry="40" fill="#5b6b5f"/><rect x="40" y="250" width="240" height="130" fill="#7d6f63"/>${Array.from({length: 6}, (_, i) => `<rect x="${44 + i * 40}" y="${255 + (i % 2) * 30}" width="36" height="26" fill="#9a8b7d" stroke="#5a4e44"/>`).join("")}
-      <path d="M60 250 V150 H260 V250" stroke="#4a3c30" stroke-width="10" fill="none"/><path d="M40 150 L160 90 L280 150 Z" fill="#7a2e2a"/>
-      <g transform="translate(520 220) rotate(-6)"><rect x="-190" y="-130" width="380" height="250" fill="#f6efdc"/>
-        <text x="-160" y="-60" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8">Om twaalf uur</text>
-        <text x="-160" y="-15" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8"><tspan text-decoration="line-through">verdwijd</tspan> verdwijnt</text>
-        <text x="-160" y="30" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8">het hele sprookje.</text>
-        <rect x="70" y="50" width="90" height="56" rx="12" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="3 4"/>${Array.from({length: 16}, (_, i) => `<circle cx="${82 + (i % 4) * 22}" cy="${60 + Math.floor(i / 4) * 12}" r="2" fill="#a78bfa"/>`).join("")}
-        <path d="M115 92 c-6 -8 -16 0 0 10 c16 -10 6 -18 0 -10" fill="#f472b6"/></g>
-      <rect x="560" y="370" width="210" height="54" fill="#fff" stroke="#111" stroke-width="2"/><text x="574" y="394" font-family="IBM Plex Mono,monospace" font-size="15" fill="#111">BEWIJS #2 · WENSPUT</text><text x="574" y="414" font-family="IBM Plex Mono,monospace" font-size="13" fill="#6b21a8">paarse vulpeninkt</text>
+    briefje: `<svg viewBox="0 0 800 450" role="img" aria-label="Een stenen wensput met een puntdakje in het bos, met daarvoor een briefje in paarse inkt">
+      ${sbDefs("b")}<g filter="url(#paperb)">
+      <defs><linearGradient id="sbsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8aa0"/><stop offset="1" stop-color="#e8cfa6"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#sbsky2)"/>
+      ${pine(40, 330, 1.3)}${pine(110, 320, 1)}${ltree(310, 330, 1.2)}${pine(760, 330, 1.3)}${ltree(690, 320, 1.1, "#5f8a3e")}
+      ${hill("M0 320 Q200 290 400 312 Q600 290 800 310 V450 H0 Z", "#6f8f4c")}
+      <g transform="translate(190 360)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M-70 0 V-70 H70 V0 Q0 16 -70 0 Z" fill="#b9a68a"/>${Array.from({length: 8}, (_, i) => `<path d="M${-70 + (i % 4) * 35} ${-70 + Math.floor(i / 4) * 35} h35 v35" fill="none" stroke-width="1.4"/>`).join("")}
+        <ellipse cx="0" cy="-70" rx="70" ry="14" fill="#9b8a70"/><ellipse cx="0" cy="-70" rx="56" ry="9" fill="#2a2420"/>
+        <path d="M-60 -70 V-160 M60 -70 V-160" stroke-width="8" stroke="#6b4a2c"/><path d="M-60 -70 V-160 M60 -70 V-160" stroke-width="2.4" fill="none"/>
+        <path d="M-84 -150 L0 -210 L84 -150 Z" fill="#b5412e"/><path d="M-60 -128 H60" stroke-width="5" stroke="#6b4a2c"/><path d="M0 -128 V-96" stroke-width="1.6"/><path d="M-10 -96 H10 V-80 H-10 Z" fill="#8a6a4a"/>
+      </g>
+      ${shroom(80, 420, 1)}${shroom(330, 430, .8)}
+      <g transform="translate(540 230) rotate(-5)" stroke="${INK}" stroke-width="2.2">
+        <path d="M-180 -120 H180 V110 Q170 120 160 108 Q140 122 120 110 H-180 Z" fill="#f6ecd4"/>
+        <text x="-150" y="-52" font-family="'IM Fell English',Georgia,serif" font-style="italic" font-size="32" fill="#6b21a8" stroke="none">Om twaalf uur</text>
+        <text x="-150" y="-8" font-family="'IM Fell English',Georgia,serif" font-style="italic" font-size="32" fill="#6b21a8" stroke="none"><tspan text-decoration="line-through">verdwijd</tspan> verdwijnt</text>
+        <text x="-150" y="36" font-family="'IM Fell English',Georgia,serif" font-style="italic" font-size="32" fill="#6b21a8" stroke="none">het hele sprookje.</text>
+        <rect x="64" y="50" width="92" height="52" rx="12" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="3 4"/>${Array.from({length: 16}, (_, i) => `<circle cx="${76 + (i % 4) * 22}" cy="${60 + Math.floor(i / 4) * 11}" r="2" fill="#a78bfa" stroke="none"/>`).join("")}
+        <path d="M110 92 c-6 -8 -16 0 0 10 c16 -10 6 -18 0 -10" fill="#f472b6" stroke="none"/>
+      </g>
+      <g transform="translate(640 400)"><rect x="-100" y="-24" width="200" height="46" fill="#f3e6c6" stroke="${INK}" stroke-width="2"/><text x="0" y="-3" text-anchor="middle" font-family="'IM Fell English SC',Georgia,serif" font-size="16" fill="${INK}">Bewijs #2 · de Wensput</text><text x="0" y="15" text-anchor="middle" font-family="'IM Fell English',Georgia,serif" font-style="italic" font-size="14" fill="#6b21a8">paarse vulpeninkt</text></g>
+      </g>${sbFrame("b")}
     </svg>`,
-    peperkoek: `<svg viewBox="0 0 800 450" role="img" aria-label="Een peperkoekhuisje in het bos; onder een dekentje binnen steken een mandje en een spinnewiel uit">
-      <rect width="800" height="450" fill="#2b2433"/><rect y="370" width="800" height="80" fill="#3d3328"/>
-      <path d="M220 370 V220 L400 110 L580 220 V370 Z" fill="#b5713b"/><path d="M200 230 L400 100 L600 230" stroke="#f8fafc" stroke-width="18" fill="none" stroke-linejoin="round"/>
-      ${Array.from({length: 9}, (_, i) => `<circle cx="${250 + i * 38}" cy="${235 + (i % 2) * 6}" r="9" fill="${["#ef4444", "#22c55e", "#facc15"][i % 3]}"/>`).join("")}
-      <path d="M350 370 V320 A50 50 0 0 1 450 320 V370 Z" fill="#5b3a1e"/><rect x="250" y="270" width="70" height="56" fill="#fde68a" opacity=".85"/><rect x="480" y="270" width="70" height="56" fill="#fde68a" opacity=".85"/>
-      <path d="M262 312 q22 -22 46 0 Z" fill="#94a3b8"/><circle cx="515" cy="300" r="20" fill="none" stroke="#7c4a24" stroke-width="5"/><path d="M515 280 V320 M495 300 H535" stroke="#7c4a24" stroke-width="3"/>
-      <path d="M278 300 q8 -14 16 0" stroke="#7c4a24" stroke-width="3" fill="none"/><rect x="270" y="300" width="32" height="14" rx="4" fill="#a16207"/>
-      ${Array.from({length: 14}, (_, i) => `<rect x="${230 + i * 25}" y="${360 - (i % 3) * 4}" width="16" height="10" rx="3" fill="#f8fafc" opacity=".9"/>`).join("")}
-      <text x="400" y="70" fill="#F5C518" font-family="Oswald,Arial Narrow,sans-serif" font-size="32" font-weight="700" text-anchor="middle" letter-spacing="3">GEVONDEN!</text>
+    peperkoek: `<svg viewBox="0 0 800 450" role="img" aria-label="Een peperkoekhuisje met snoepjes in het bos; door de ramen zijn een mandje en een spinnewiel te zien">
+      ${sbDefs("c")}<g filter="url(#paperc)">
+      <defs><linearGradient id="sbsky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c8"/><stop offset="1" stop-color="#f3dfb6"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#sbsky3)"/>
+      ${pine(70, 330, 1.4)}${ltree(150, 330, 1.2)}${pine(680, 330, 1.3)}${ltree(750, 330, 1.3, "#5f8a3e")}
+      ${hill("M0 340 Q200 315 400 330 Q600 315 800 335 V450 H0 Z", "#7c9b56")}
+      <g transform="translate(400 372)" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M-170 0 V-150 H170 V0 Z" fill="#b8733d"/>
+        <path d="M-200 -140 L0 -280 L200 -140 Z" fill="#8f4f26"/>${Array.from({length: 6}, (_, i) => `<path d="M${-176 + i * 22} ${-156 - i * 15} L${176 - i * 22} ${-156 - i * 15}" stroke="#f8f3ea" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}
+        <path d="M-206 -136 Q-180 -120 -160 -138 Q-140 -120 -120 -138 Q-100 -120 -80 -138 Q-60 -120 -40 -138 Q-20 -120 0 -138 Q20 -120 40 -138 Q60 -120 80 -138 Q100 -120 120 -138 Q140 -120 160 -138 Q180 -120 206 -136" fill="#f8f3ea"/>
+        ${Array.from({length: 10}, (_, i) => `<circle cx="${-150 + i * 33}" cy="-104" r="9" fill="${["#d9443a", "#4f9a4a", "#e8b53a", "#5a7fc4"][i % 4]}"/>`).join("")}
+        <path d="M-40 0 V-62 A40 40 0 0 1 40 -62 V0 Z" fill="#5b3a1e"/><circle cx="26" cy="-34" r="4" fill="#e8b53a"/>
+        <rect x="-140" y="-80" width="70" height="54" fill="#f6d97a"/><path d="M-105 -80 V-26 M-140 -53 H-70" stroke-width="3"/>
+        <rect x="70" y="-80" width="70" height="54" fill="#f6d97a"/><path d="M105 -80 V-26 M70 -53 H140" stroke-width="3"/>
+        <g stroke-width="2"><path d="M-132 -36 h20 l-3 8 h-14 Z" fill="#a16207"/><path d="M-130 -36 q8 -12 16 0" fill="none"/></g>
+        <g stroke-width="2"><circle cx="122" cy="-48" r="13" fill="none"/><path d="M122 -61 V-35 M109 -48 H135" stroke-width="1.4"/><path d="M92 -32 L122 -48" /></g>
+        ${Array.from({length: 12}, (_, i) => `<rect x="${-160 + i * 27}" y="-14" width="18" height="10" rx="4" fill="#f8f3ea" stroke-width="1.6"/>`).join("")}
+        <path d="M-12 -276 l-4 -20 h16 l-2 20" fill="#8a7a6a" stroke-width="2"/>
+      </g>
+      ${shroom(170, 420, 1.1)}${shroom(620, 425, 1)}${shroom(660, 432, .7)}
+      ${label("Gevonden!", 60, 34)}
+      </g>${sbFrame("c")}
     </svg>`,
     schip: `<svg viewBox="0 0 800 450" role="img" aria-label="Cruiseschip MS Nordlicht 's nachts op zee">
       <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071228"/><stop offset="1" stop-color="#1a2d52"/></linearGradient></defs>
@@ -177,7 +230,16 @@ window.DTMedia = (() => {
         <g transform="translate(470 300) rotate(-14)"><rect x="-90" y="-28" width="180" height="56" rx="6" fill="none" stroke="#b91c1c" stroke-width="5"/><text y="10" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="28" font-weight="700" fill="#b91c1c" letter-spacing="2">VALSE NAAM</text></g></g>
     </svg>`,
   };
-  const portrait = (initials, color) => `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="${color}"/><circle cx="40" cy="31" r="15" fill="rgba(0,0,0,.35)"/><path d="M12 80 C14 58 26 50 40 50 C54 50 66 58 68 80 Z" fill="rgba(0,0,0,.35)"/><text x="40" y="37" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="15" font-weight="700" fill="#fff">${initials}</text></svg>`;
+  // storybook portraits for the Sprookjesbos suspects (original characters)
+  const SBP = {
+    GS: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3f6b4a"/><circle cx="40" cy="36" r="15" fill="#f0c9a4"/><path d="M26 40 Q28 64 40 66 Q52 64 54 40 Q48 48 40 47 Q32 48 26 40 Z" fill="#f3f0ea"/><path d="M24 28 Q40 8 56 28 L60 30 H20 Z" fill="#6b3d2a"/><circle cx="34" cy="35" r="4" fill="none"/><circle cx="46" cy="35" r="4" fill="none"/><path d="M38 35 h4"/>`,
+    BB: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#4f7a3a"/><path d="M30 56 V80 M50 56 V80" stroke-width="2"/><circle cx="40" cy="37" r="15" fill="#e6b089"/><circle cx="40" cy="41" r="4" fill="#d9776a"/><path d="M31 46 Q40 42 49 46" stroke-width="3"/><circle cx="34" cy="34" r="1.6" fill="#3a2716"/><circle cx="46" cy="34" r="1.6" fill="#3a2716"/><path d="M23 30 Q40 14 57 30 L62 32 Q40 28 22 32 Z" fill="#8a6a4a"/><path d="M31 29 l6 -2 M43 27 l6 2" stroke-width="1.4"/>`,
+    FK: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#e7a9c4"/><path d="M28 56 Q40 64 52 56 L50 62 Q40 68 30 62 Z" fill="#c2367a"/><path d="M24 40 Q22 18 40 18 Q58 18 56 40 Q60 52 64 58 Q56 56 54 46" fill="#e8c35a"/><circle cx="40" cy="37" r="14" fill="#f3cfb0"/><path d="M26 32 Q36 20 54 30 Q50 22 40 21 Q28 22 26 32 Z" fill="#e8c35a"/><circle cx="35" cy="37" r="1.6" fill="#3a2716"/><circle cx="45" cy="37" r="1.6" fill="#3a2716"/><path d="M35 44 Q40 48 45 44" stroke-width="1.6"/><rect x="54" y="60" width="10" height="16" rx="2" fill="#a78bfa"/>`,
+    IH: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#2f4f7a"/><path d="M34 54 L40 66 L46 54" fill="#f3f0ea"/><path d="M24 44 Q20 18 40 18 Q60 18 56 44 Z" fill="#4a3226"/><circle cx="40" cy="37" r="14" fill="#efc6a2"/><path d="M26 34 Q30 20 44 22 Q54 24 55 34 Q46 26 26 34 Z" fill="#4a3226"/><rect x="31" y="33" width="8" height="6" rx="2" fill="none"/><rect x="41" y="33" width="8" height="6" rx="2" fill="none"/><path d="M39 36 h2"/><path d="M36 45 h8" stroke-width="1.6"/>`,
+  };
+  const portrait = (initials, color) => SBP[initials]
+    ? `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="#f1e3c3"/><circle cx="40" cy="40" r="34" fill="${color}" opacity=".18"/><g stroke="#3a2716" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SBP[initials]}</g><rect x="2" y="2" width="76" height="76" rx="15" fill="none" stroke="#3a2716" stroke-width="2.5"/></svg>`
+    : `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="${color}"/><circle cx="40" cy="31" r="15" fill="rgba(0,0,0,.35)"/><path d="M12 80 C14 58 26 50 40 50 C54 50 66 58 68 80 Z" fill="rgba(0,0,0,.35)"/><text x="40" y="37" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="15" font-weight="700" fill="#fff">${initials}</text></svg>`;
 
   // ---------- CCTV clip: the argument at the exit, then the car leaving ----------
   function cctv(canvas, variant) {

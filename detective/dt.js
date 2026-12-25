@@ -221,8 +221,9 @@ function suspectStatus(id) {
 // ---------- routing ----------
 function render(force) {
   if (force) lastKey = "";
-  if (!session) return home();
+  if (!session) { document.body.dataset.case = ""; return home(); }
   if (!S) { app.innerHTML = `<div class="center muted">Verbinden…</div>`; return; }
+  document.body.dataset.case = S.case || "sporthal";
   if (session.role === "host") host(); else phone();
 }
 

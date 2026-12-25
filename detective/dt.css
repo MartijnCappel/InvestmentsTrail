@@ -124,7 +124,7 @@ label.lbl{font-weight:600;font-size:14px;color:var(--muted);display:block;margin
 .dots i.on{background:var(--tape)}
 .report{font-family:var(--f-type);background:var(--paper);color:var(--paper-ink);padding:26px 30px;border-radius:6px;white-space:pre-wrap;font-size:18px;line-height:1.55;max-height:60vh;overflow:auto}
 .report .h{font-family:var(--f-head);font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#7a1020;display:block;margin-top:10px}
-.verdict{font-size:clamp(44px,6vw,88px);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.verdict{font-family:var(--f-head);font-size:clamp(44px,6vw,88px);text-transform:uppercase;letter-spacing:.06em;text-align:center}
 .verdict.ok{color:var(--tape)} .verdict.no{color:var(--red)}
 .mute{position:fixed;right:14px;bottom:14px;z-index:30}
 
@@ -165,3 +165,18 @@ label.lbl{font-weight:600;font-size:14px;color:var(--muted);display:block;margin
 .casebtn[aria-pressed="true"]{border-color:var(--tape);background:#2a2513}
 .casebtn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .stage.compact .media svg{height:22vh}
+
+/* Sprookjesbos case: storybook theme (deep forest, parchment, gold, old-book type) */
+body[data-case=sprookjes]{
+  --bg:#17211a; --bg-2:#1d2a20; --panel:#24322a; --panel-2:#2e3e33; --line:#4d5f45;
+  --text:#F4EAD3; --muted:#C9B996; --tape:#E3B04B; --tape-ink:#2A1A0C; --red:#D8573F; --green:#8FBF5F; --blue:#8FB3D9;
+  --paper:#F3E6C6; --paper-ink:#3A2716;
+  --f-head:"IM Fell English SC","IM Fell English",Georgia,serif; --f-type:"IM Fell English",Georgia,serif;
+  background:radial-gradient(900px 520px at 50% -10%,rgba(227,176,75,.12),transparent 60%),radial-gradient(700px 400px at 100% 110%,rgba(143,191,95,.08),transparent 60%),var(--bg);
+}
+body[data-case=sprookjes] .tape{height:16px;background:
+  radial-gradient(circle at 12px 0,transparent 9px,var(--tape) 10px 12px,transparent 13px) 0 0/24px 16px repeat-x,
+  linear-gradient(#2e3e33,#2e3e33)}
+body[data-case=sprookjes] h1,body[data-case=sprookjes] h2,body[data-case=sprookjes] h3{font-weight:400;letter-spacing:.02em}
+body[data-case=sprookjes] .card{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(227,176,75,.12)}
+body[data-case=sprookjes] .media svg{border-radius:4px}
