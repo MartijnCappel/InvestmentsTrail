@@ -3,6 +3,51 @@
 window.DTMedia = (() => {
   // ---------- pictures ----------
   const scenes = {
+    rijksmuseum: `<svg viewBox="0 0 800 450" role="img" aria-label="Het museum 's nachts in de sneeuw, met politielicht">
+      <defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1022"/><stop offset="1" stop-color="#1f2a44"/></linearGradient>
+        <radialGradient id="rblue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".9"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient></defs>
+      <rect width="800" height="450" fill="url(#rsky)"/>
+      ${Array.from({length: 70}, (_, i) => `<circle cx="${(i * 113) % 800}" cy="${(i * 61) % 330}" r="${i % 4 ? 1.4 : 2.2}" fill="#fff" opacity=".75"/>`).join("")}
+      <rect x="0" y="350" width="800" height="100" fill="#e8edf5"/>
+      <path d="M150 350 V180 H650 V350 Z" fill="#7a3b2e"/><path d="M150 180 L400 130 L650 180 Z" fill="#5c2b22"/>
+      <path d="M180 350 V120 L210 80 L240 120 V350 Z M560 350 V120 L590 80 L620 120 V350 Z" fill="#6b3328"/>
+      <path d="M205 80 L210 50 L215 80 Z M585 80 L590 50 L595 80 Z" fill="#c9a227"/>
+      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${275 + i * 45} 330 V230 a18 18 0 0 1 36 0 V330 Z" fill="${i === 2 || i === 3 ? "#ffd98a" : "#2a1a16"}" opacity="${i === 2 || i === 3 ? ".55" : "1"}"/>`).join("")}
+      <text x="400" y="168" fill="#f2e2c4" font-family="Oswald,Arial Narrow,sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="8">RIJKSMUSEUM</text>
+      <path d="M150 352 H650" stroke="#fff" stroke-width="6"/>
+      <path d="M0 380 H800" stroke="#F5C518" stroke-width="10" stroke-dasharray="40 22"/>
+      <rect x="40" y="388" width="170" height="50" rx="10" fill="#e9edf5"/><rect x="40" y="406" width="170" height="10" fill="#1e40af"/><rect x="40" y="416" width="170" height="6" fill="#f97316"/>
+      <rect x="90" y="378" width="70" height="12" rx="4" fill="#1e3a8a"/><circle cx="100" cy="382" r="70" fill="url(#rblue)" class="blink"/>
+    </svg>`,
+    vitrine: `<svg viewBox="0 0 800 450" role="img" aria-label="De vitrine in de Eregalerij met de piek, afgezet door de politie">
+      <rect width="800" height="450" fill="#2a1f1b"/><rect y="330" width="800" height="120" fill="#4a3529"/>
+      ${[0, 1, 2, 3].map(i => `<rect x="${40 + i * 200}" y="40" width="120" height="250" fill="#3b2c25" stroke="#c9a227" stroke-width="3" opacity=".7"/>`).join("")}
+      <rect x="300" y="250" width="200" height="100" fill="#1c1411"/>
+      <rect x="310" y="90" width="180" height="160" fill="rgba(200,230,255,.10)" stroke="#d8e6f0" stroke-width="3"/>
+      <g transform="translate(400 175)"><path d="M0 -60 L14 -18 L58 -18 L22 8 L36 52 L0 26 L-36 52 L-22 8 L-58 -18 L-14 -18 Z" fill="#d4a92a" stroke="#fff3c4" stroke-width="2"/><circle r="11" fill="#2457c5" stroke="#fff" stroke-width="2"/></g>
+      <path d="M0 395 L800 360" stroke="#F5C518" stroke-width="14"/><text x="400" y="384" fill="#111" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-2.5 400 384)">POLITIE · NIET BETREDEN · POLITIE · NIET BETREDEN</text>
+      <rect x="290" y="20" width="220" height="34" rx="6" fill="#000" opacity=".5"/><text x="400" y="43" fill="#fff" font-family="IBM Plex Mono,monospace" font-size="15" text-anchor="middle">EREGALERIJ · VITRINE EG-01</text>
+    </svg>`,
+    piekuv: `<svg viewBox="0 0 800 450" role="img" aria-label="UV-foto van de nep-piek: de saffier licht niet op, en in de rand staat het teken KM">
+      <rect width="800" height="450" fill="#12051f"/>
+      <rect width="800" height="450" fill="#6d28d9" opacity=".18"/>
+      <g transform="translate(330 225)"><path d="M0 -150 L35 -45 L145 -45 L55 20 L90 125 L0 65 L-90 125 L-55 20 L-145 -45 L-35 -45 Z" fill="#3b2a55" stroke="#c4b5fd" stroke-width="3"/>
+        ${Array.from({length: 26}, (_, i) => { const a = i / 26 * 6.283, r = 60 + (i % 3) * 22; return `<circle cx="${Math.cos(a) * r}" cy="${Math.sin(a) * r * .8}" r="4" fill="#e9d5ff" opacity=".9"/>`; }).join("")}
+        <circle r="24" fill="#1e1b4b" stroke="#a5b4fc" stroke-width="3"/><text y="6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="#a5b4fc">glas</text></g>
+      <g transform="translate(620 140)"><circle r="78" fill="#000" stroke="#c4b5fd" stroke-width="4"/><text y="18" text-anchor="middle" font-family="Special Elite,Courier New,monospace" font-size="56" fill="#fde68a">KM</text><text y="56" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#c4b5fd">binnenrand · 20x</text></g>
+      <path d="M380 210 L548 160" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="6 6"/>
+      <rect x="30" y="30" width="230" height="58" fill="#fff" stroke="#111" stroke-width="2"/><text x="44" y="55" font-family="IBM Plex Mono,monospace" font-size="15" fill="#111">BEWIJS #4 · UV 365nm</text><text x="44" y="77" font-family="IBM Plex Mono,monospace" font-size="13" fill="#b91c1c">REPLICA</text>
+    </svg>`,
+    boom: `<svg viewBox="0 0 800 450" role="img" aria-label="De grote kerstboom in het Atrium, met in de top een doos achter de ster">
+      <rect width="800" height="450" fill="#1a1712"/><rect y="390" width="800" height="60" fill="#3b3226"/>
+      ${[0, 1, 2, 3, 4].map(i => `<rect x="${60 + i * 160}" y="0" width="30" height="390" fill="#2b241b"/>`).join("")}
+      <path d="M400 40 L520 170 H470 L570 280 H500 L610 390 H190 L300 280 H230 L330 170 H280 Z" fill="#1f5134"/>
+      ${Array.from({length: 60}, (_, i) => `<circle cx="${400 + Math.sin(i * 1.7) * (40 + i * 3.2)}" cy="${70 + i * 5.2}" r="3.5" fill="${["#fde68a", "#fca5a5", "#93c5fd"][i % 3]}"/>`).join("")}
+      <rect x="368" y="60" width="64" height="42" rx="4" fill="#8b6b3a" stroke="#F5C518" stroke-width="3"/><path d="M368 81 H432" stroke="#5a4321" stroke-width="3"/>
+      <g transform="translate(400 46)"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 22 L0 11 L-17 22 L-11 4 L-26 -8 L-7 -8 Z" fill="#fde047"/></g>
+      <circle cx="400" cy="81" r="70" fill="none" stroke="#F5C518" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="560" y="70" fill="#F5C518" font-family="Oswald,Arial Narrow,sans-serif" font-size="22" font-weight="700">HIER!</text><path d="M555 64 L475 78" stroke="#F5C518" stroke-width="3"/>
+    </svg>`,
     sporthal: `<svg viewBox="0 0 800 450" role="img" aria-label="Sporthal De Kolk 's nachts, met politielicht">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1c2338"/></linearGradient>
         <radialGradient id="blue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".9"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
@@ -58,7 +103,8 @@ window.DTMedia = (() => {
   const portrait = (initials, color) => `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="${color}"/><circle cx="40" cy="31" r="15" fill="rgba(0,0,0,.35)"/><path d="M12 80 C14 58 26 50 40 50 C54 50 66 58 68 80 Z" fill="rgba(0,0,0,.35)"/><text x="40" y="37" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="15" font-weight="700" fill="#fff">${initials}</text></svg>`;
 
   // ---------- CCTV clip: the argument at the exit, then the car leaving ----------
-  function cctv(canvas) {
+  function cctv(canvas, variant) {
+    if (variant === "atrium") return cctvAtrium(canvas);
     const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
     let raf = 0, t0 = performance.now();
     const LOOP = 14000;
@@ -101,6 +147,37 @@ window.DTMedia = (() => {
       ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText(clock, 16, 30);
       if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
       ctx.fillStyle = "#fff"; ctx.fillText("REC", W - 76, 32);
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }
+
+
+  // CCTV clip for the Kerstpiek case: the Atrium tree, someone on the lift at the top
+  function cctvAtrium(canvas) {
+    const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
+    let raf = 0; const t0 = performance.now(), LOOP = 12000;
+    function frame(now) {
+      const s = ((now - t0) % LOOP) / 1000;
+      ctx.fillStyle = "#363b38"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#4b514d"; ctx.fillRect(0, 300, W, 60);
+      ctx.fillStyle = "#24402f"; ctx.beginPath(); ctx.moveTo(300, 30); ctx.lineTo(420, 300); ctx.lineTo(180, 300); ctx.closePath(); ctx.fill();
+      const lightsOff = s > 3 && s < 9;
+      for (let i = 0; i < 40; i++) { const y = 50 + i * 6.2, x = 300 + Math.sin(i * 1.9) * (i * 2.9); if (lightsOff && y < 120) continue; ctx.fillStyle = "#e8e2b0"; ctx.fillRect(x, y, 3, 3); }
+      const lift = Math.min(1, s / 2.5), ly = 290 - lift * 210;
+      ctx.fillStyle = "#1f2422"; ctx.fillRect(430, 290, 70, 14); ctx.strokeStyle = "#1f2422"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(465, 290); ctx.lineTo(380 + (1 - lift) * 70, ly + 20); ctx.stroke();
+      ctx.fillRect(360 + (1 - lift) * 70, ly + 10, 44, 14);
+      const px = 382 + (1 - lift) * 70; ctx.fillStyle = "#121514"; ctx.beginPath(); ctx.arc(px, ly - 18, 7, 0, 7); ctx.fill(); ctx.fillRect(px - 7, ly - 11, 14, 22);
+      if (s > 3.5 && s < 8.5) { ctx.save(); ctx.translate(px - 7, ly - 6); ctx.rotate(-1.2 + Math.sin(s * 5) * .2); ctx.fillRect(0, -2, 22, 4); ctx.restore(); }
+      const img = ctx.getImageData(0, 0, W, H), d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 40; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+      ctx.putImageData(img, 0, 0);
+      ctx.fillStyle = "rgba(0,0,0,.18)"; for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
+      const sec = 5 + Math.floor(s * 38);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText(`23-12-2026 02:${String(31 + Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`, 16, 30);
+      ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("CAM A3 · ATRIUM", 16, 52);
+      if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText("REC", W - 76, 32);
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);

@@ -160,3 +160,8 @@ label.lbl{font-weight:600;font-size:14px;color:var(--muted);display:block;margin
 .opt input{accent-color:var(--tape);width:18px;height:18px}
 .bigmsg{text-align:center;padding:26px 16px}
 .bigmsg .e{font-size:54px;line-height:1}
+.cases{display:grid;gap:10px}
+.casebtn{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;background:var(--panel-2);border:2px solid var(--line);cursor:pointer}
+.casebtn[aria-pressed="true"]{border-color:var(--tape);background:#2a2513}
+.casebtn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stage.compact .media svg{height:22vh}
