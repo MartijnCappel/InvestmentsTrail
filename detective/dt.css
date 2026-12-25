@@ -180,3 +180,11 @@ body[data-case=sprookjes] .tape{height:16px;background:
 body[data-case=sprookjes] h1,body[data-case=sprookjes] h2,body[data-case=sprookjes] h3{font-weight:400;letter-spacing:.02em}
 body[data-case=sprookjes] .card{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(227,176,75,.12)}
 body[data-case=sprookjes] .media svg{border-radius:4px}
+
+/* Family case: sunny Spanish evening (terracotta, sea blue, sun yellow) */
+body[data-case=familie]{
+  --bg:#1b1512; --bg-2:#231b16; --panel:#2b211b; --panel-2:#362a22; --line:#4f3d31;
+  --text:#F7EDE2; --muted:#C9B4A0; --tape:#F2A93B; --tape-ink:#2A1606; --blue:#5FA8E0;
+  background:radial-gradient(900px 500px at 50% -10%,rgba(242,169,59,.14),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(95,168,224,.10),transparent 60%),var(--bg);
+}
+body[data-case=familie] .tape{background:repeating-linear-gradient(90deg,#c2621f 0 30px,#F2A93B 30px 60px)}

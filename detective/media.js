@@ -24,6 +24,41 @@ window.DTMedia = (() => {
   const label = (text, y = 58, size = 30) => `<g><path d="M${400 - text.length * size * .34 - 34} ${y - size + 2} H${400 + text.length * size * .34 + 34} l-14 ${size * .55} l14 ${size * .55} H${400 - text.length * size * .34 - 34} l14 ${-size * .55} Z" fill="#f3e6c6" stroke="${INK}" stroke-width="2.4"/><text x="400" y="${y + 6}" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="${size}" fill="${INK}">${text}</text></g>`;
 
   const scenes = {
+    camping: `<svg viewBox="0 0 800 450" role="img" aria-label="Een zonnige Spaanse camping met palmbomen en een camper met openstaande deur; er liggen een leesbril en een puzzel op het tafeltje">
+      <defs><linearGradient id="fmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8e0"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#fmsky)"/><circle cx="680" cy="80" r="42" fill="#ffd34d"/>
+      <path d="M0 250 Q200 230 400 245 T800 240 V300 H0 Z" fill="#2f7fb8"/><path d="M0 290 H800 V450 H0 Z" fill="#e9cf98"/>
+      ${[[90, 300, 1], [720, 300, 1.15], [600, 300, .8]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0 Q-2 -90 8 -170 L16 -170 Q8 -90 8 0 Z" fill="#8a5a32"/>${[-60, -20, 25, 70, 130].map(a => `<path d="M12 -170 Q${12 + Math.cos(a * Math.PI / 180) * 50} ${-200 + Math.sin(a * Math.PI / 180) * 20} ${12 + Math.cos(a * Math.PI / 180) * 90} ${-150 + Math.abs(Math.sin(a * Math.PI / 180)) * 30}" stroke="#2f8a3e" stroke-width="16" fill="none" stroke-linecap="round"/>`).join("")}</g>`).join("")}
+      <g transform="translate(250 230)">
+        <rect x="0" y="40" width="300" height="110" rx="18" fill="#f8f6f1" stroke="#2a2a2a" stroke-width="3"/><path d="M0 60 Q0 0 60 0 H240 Q300 0 300 40 V60 Z" fill="#f8f6f1" stroke="#2a2a2a" stroke-width="3"/>
+        <rect x="0" y="100" width="300" height="12" fill="#c2621f"/><rect x="20" y="20" width="90" height="50" rx="8" fill="#9fd0f0" stroke="#2a2a2a" stroke-width="2"/>
+        <rect x="190" y="52" width="55" height="98" fill="#3a2a1e" stroke="#2a2a2a" stroke-width="3"/><path d="M245 52 L285 64 V150 L245 150 Z" fill="#f8f6f1" stroke="#2a2a2a" stroke-width="3"/>
+        <circle cx="60" cy="152" r="22" fill="#2a2a2a"/><circle cx="60" cy="152" r="9" fill="#aaa"/><circle cx="240" cy="152" r="22" fill="#2a2a2a"/><circle cx="240" cy="152" r="9" fill="#aaa"/>
+        <rect x="130" y="18" width="40" height="22" fill="#fff" stroke="#2a2a2a" stroke-width="2"/><text x="150" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700">42</text>
+      </g>
+      <g transform="translate(610 360)"><rect x="-60" y="-10" width="120" height="10" fill="#c9a26a"/><path d="M-50 0 V40 M50 0 V40" stroke="#8a6a3a" stroke-width="6"/><rect x="-30" y="-20" width="44" height="12" fill="#fff" stroke="#333"/><path d="M-26 -16 h36 M-26 -12 h30" stroke="#333" stroke-width="1"/><g transform="translate(26 -16)" fill="none" stroke="#7a1f5a" stroke-width="2.5"><circle cx="-6" r="6"/><circle cx="8" r="6"/><path d="M0 0 h2"/></g></g>
+      <rect x="24" y="20" width="320" height="46" rx="8" fill="#fff" stroke="#c2621f" stroke-width="3"/><text x="184" y="51" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="24" font-weight="700" fill="#c2621f">CAMPING LOS NARANJOS</text>
+    </svg>`,
+    losgeld: `<svg viewBox="0 0 800 450" role="img" aria-label="Een losgeldbrief van uitgeknipte krantenletters op een tafel">
+      <rect width="800" height="450" fill="#5a3a24"/>${Array.from({length: 9}, (_, i) => `<path d="M0 ${i * 52 + 20} H800" stroke="#4a2e1c" stroke-width="3"/>`).join("")}
+      <g transform="translate(400 225) rotate(-3)"><rect x="-260" y="-185" width="520" height="370" fill="#f6f1e4" stroke="#2a2a2a" stroke-width="2"/>
+        ${[["WIJ", "HEBBEN", "NELLEKE"], ["50.000", "EURO"], ["OLOF", "WEET", "WEL", "WAAROM"], ["KIN", "OMHOOG"]].map((row, r) => { let x = -230; return row.map((w, wi) => w.split("").map((ch, ci) => { const bg = ["#fff", "#ffe066", "#ffd0d6", "#d6ecff", "#e5e5e5"][(r * 7 + wi * 3 + ci) % 5], fs = 30 + ((r + ci * 3 + wi) % 4) * 6, rot = ((r + ci * 5 + wi) % 7) - 3; const g = `<g transform="translate(${x} ${-110 + r * 80}) rotate(${rot})"><rect x="-2" y="-${fs}" width="${fs * .75}" height="${fs + 8}" fill="${bg}"/><text x="${fs * .35}" y="0" text-anchor="middle" font-family="${["Georgia,serif", "Oswald,sans-serif", "Courier New,monospace", "Arial Black,sans-serif"][(ci + r) % 4]}" font-size="${fs}" font-weight="700" fill="#111">${ch}</text></g>`; x += fs * .72; return g; }).join("") + (() => { x += 22; return ""; })()).join(""); }).join("")}
+        <text x="-230" y="160" font-family="'Special Elite',monospace" font-size="18" fill="#7a1020">P.S. Ze vindt onze koffie slap.</text></g>
+      <rect x="560" y="388" width="220" height="44" fill="#fff" stroke="#111" stroke-width="2"/><text x="574" y="416" font-family="IBM Plex Mono,monospace" font-size="15" fill="#111">BEWIJS · BRIEF 1</text>
+    </svg>`,
+    finca: `<svg viewBox="0 0 800 450" role="img" aria-label="Een half verbouwde Spaanse villa met steigers en tulpen, waar een dame met wit haar en een rode jas streng naar drie beteuterde mannen wijst">
+      <defs><linearGradient id="fmsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#fde2b3"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#fmsky2)"/><path d="M0 230 Q150 170 300 210 Q480 150 650 200 Q730 180 800 200 V450 H0 Z" fill="#c9a26a"/><path d="M0 330 H800 V450 H0 Z" fill="#d9b98a"/>
+      <g transform="translate(180 150)"><rect x="0" y="40" width="300" height="160" fill="#f6efe2" stroke="#6b4a2c" stroke-width="3"/><path d="M-20 44 L150 -10 L320 44 Z" fill="#c2621f" stroke="#6b4a2c" stroke-width="3"/><path d="M150 -10 L320 44 H220 L180 10 Z" fill="#e7d9c4"/>
+        <path d="M30 140 V105 A25 25 0 0 1 80 105 V140 Z" fill="#3a5a7a"/><rect x="220" y="80" width="50" height="60" fill="#3a5a7a"/><rect x="125" y="120" width="50" height="80" fill="#6b4a2c"/>
+        ${[0, 1, 2, 3].map(i => `<path d="M${200 + i * 30} 0 V200" stroke="#8a8a8a" stroke-width="5"/>`).join("")}${[40, 100, 160].map(y => `<path d="M190 ${y} H300" stroke="#8a8a8a" stroke-width="5"/>`).join("")}
+        <text x="150" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#6b4a2c">Casa Tulipán</text></g>
+      ${Array.from({length: 9}, (_, i) => `<g transform="translate(${190 + i * 34} 360)"><path d="M0 0 V-30" stroke="#3f7a3a" stroke-width="3"/><path d="M-8 -30 Q-8 -46 0 -48 Q8 -46 8 -30 Q0 -26 -8 -30 Z" fill="${["#d9443a", "#e8b53a", "#e86aa0"][i % 3]}" transform="rotate(${i % 2 ? 25 : -15} 0 -30)"/></g>`).join("")}
+      <g transform="translate(560 330)"><circle cx="0" cy="-92" r="20" fill="#f0c9a4"/><path d="M-22 -92 Q-24 -122 0 -122 Q24 -122 22 -92 Q22 -78 18 -74 L14 -96 Q0 -104 -14 -96 L-18 -74 Q-22 -78 -22 -92 Z" fill="#f3f0ea"/><g fill="none" stroke="#5a2a5a" stroke-width="2.5"><circle cx="-8" cy="-92" r="6"/><circle cx="8" cy="-92" r="6"/></g>
+        <path d="M-26 -68 Q0 -76 26 -68 L32 0 H-32 Z" fill="#d93a2a"/><path d="M26 -60 L70 -78" stroke="#d93a2a" stroke-width="12" stroke-linecap="round"/><circle cx="74" cy="-80" r="6" fill="#f0c9a4"/><path d="M-12 0 V40 M12 0 V40" stroke="#333" stroke-width="7"/></g>
+      ${[[680, "#6b5a4a"], [720, "#3a4a6a"], [760, "#5a6a3a"]].map(([x, c], i) => `<g transform="translate(${x} ${334 + i * 4}) scale(.85)"><circle cx="0" cy="-92" r="17" fill="#d9a77a"/><path d="M-8 -84 q8 -5 16 0" stroke="#333" stroke-width="2" fill="none" transform="rotate(180 0 -84)"/><circle cx="-6" cy="-95" r="2" fill="#333"/><circle cx="6" cy="-95" r="2" fill="#333"/><path d="M-20 -72 H20 L24 0 H-24 Z" fill="${c}"/><path d="M-10 0 V40 M10 0 V40" stroke="#333" stroke-width="7"/></g>`).join("")}
+      <rect x="250" y="22" width="300" height="52" rx="10" fill="#fff" stroke="#c2621f" stroke-width="3"/><text x="400" y="58" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="30" font-weight="700" fill="#c2621f">BEVRIJD!</text>
+    </svg>`,
     sprookjesbos: `<svg viewBox="0 0 800 450" role="img" aria-label="Een sprookjesachtig landschap in de vroege ochtend: glooiende heuvels met torentjes, huisjes, bomen, paddenstoelen en een kronkelpad, met wat mist">
       ${sbDefs("a")}<g filter="url(#papera)">
       <defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7f9a"/><stop offset=".55" stop-color="#e9c9a1"/><stop offset="1" stop-color="#f3e2c0"/></linearGradient></defs>
@@ -232,6 +267,10 @@ window.DTMedia = (() => {
   };
   // storybook portraits for the Sprookjesbos suspects (original characters)
   const SBP = {
+    OL: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#7fb0c9"/><path d="M26 60 l6 8 M44 62 l8 6 M54 72 l-6 6 M20 72 l6 4" stroke="#e86a3a" stroke-width="3"/><circle cx="40" cy="37" r="15" fill="#e6b590"/><path d="M25 33 Q26 18 40 18 Q54 18 55 33 Q50 24 40 25 Q30 24 25 33 Z" fill="#c9c9c9"/><circle cx="34" cy="37" r="5" fill="none" stroke-width="2.6"/><circle cx="46" cy="37" r="5" fill="none" stroke-width="2.6"/><path d="M39 37 h2"/><path d="M34 46 Q40 50 46 46" stroke-width="1.8"/>`,
+    LE: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3a2e2a"/><path d="M34 54 L40 70 L46 54 Z" fill="#f3f3f3"/><circle cx="40" cy="38" r="15" fill="#efc6a2"/><path d="M24 36 Q22 16 42 17 Q58 18 56 34 Q50 22 36 26 Q28 28 24 36 Z" fill="#e2c26a"/><circle cx="34" cy="38" r="5" fill="none" stroke-width="1.6"/><circle cx="46" cy="38" r="5" fill="none" stroke-width="1.6"/><path d="M39 38 h2"/><path d="M34 45 Q40 43 46 45" stroke="#c9a24a" stroke-width="2.6"/><path d="M35 49 Q40 53 45 49" stroke-width="1.6"/>`,
+    CH: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3f9a6a"/><circle cx="30" cy="66" r="5" fill="#a33fa0" stroke="none"/><circle cx="50" cy="70" r="6" fill="#e86aa0" stroke="none"/><circle cx="42" cy="62" r="3" fill="#3a5ac9" stroke="none"/><path d="M22 44 Q16 20 40 18 Q64 20 58 44 Q62 56 56 60 Q52 46 52 40 L28 40 Q28 50 24 60 Q18 54 22 44 Z" fill="#4a2e22"/><circle cx="40" cy="38" r="14" fill="#f0c4a0"/><path d="M26 34 Q32 22 48 24 Q54 28 54 34 Q44 26 26 34 Z" fill="#4a2e22"/><circle cx="34" cy="38" r="5" fill="none" stroke-width="1.6"/><circle cx="46" cy="38" r="5" fill="none" stroke-width="1.6"/><path d="M39 38 h2"/><path d="M34 46 Q40 51 46 46" stroke-width="1.8"/>`,
+    MA: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#c9d6dc"/><path d="M34 54 L40 66 L46 54 Z" fill="#6b6a3a"/><path d="M22 40 Q20 18 40 18 Q60 18 58 40 L60 70 Q54 72 52 60 L52 40 L28 40 L28 60 Q26 72 20 70 Z" fill="#d9bb7a"/><circle cx="40" cy="38" r="14" fill="#efc09a"/><path d="M26 34 Q34 22 52 28 Q54 30 54 34 Q42 26 26 34 Z" fill="#d9bb7a"/><circle cx="35" cy="37" r="1.7" fill="#3a2716"/><circle cx="45" cy="37" r="1.7" fill="#3a2716"/><path d="M33 45 Q40 52 47 45 Z" fill="#fff"/>`,
     GS: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3f6b4a"/><circle cx="40" cy="36" r="15" fill="#f0c9a4"/><path d="M26 40 Q28 64 40 66 Q52 64 54 40 Q48 48 40 47 Q32 48 26 40 Z" fill="#f3f0ea"/><path d="M24 28 Q40 8 56 28 L60 30 H20 Z" fill="#6b3d2a"/><circle cx="34" cy="35" r="4" fill="none"/><circle cx="46" cy="35" r="4" fill="none"/><path d="M38 35 h4"/>`,
     BB: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#4f7a3a"/><path d="M30 56 V80 M50 56 V80" stroke-width="2"/><circle cx="40" cy="37" r="15" fill="#e6b089"/><circle cx="40" cy="41" r="4" fill="#d9776a"/><path d="M31 46 Q40 42 49 46" stroke-width="3"/><circle cx="34" cy="34" r="1.6" fill="#3a2716"/><circle cx="46" cy="34" r="1.6" fill="#3a2716"/><path d="M23 30 Q40 14 57 30 L62 32 Q40 28 22 32 Z" fill="#8a6a4a"/><path d="M31 29 l6 -2 M43 27 l6 2" stroke-width="1.4"/>`,
     FK: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#e7a9c4"/><path d="M28 56 Q40 64 52 56 L50 62 Q40 68 30 62 Z" fill="#c2367a"/><path d="M24 40 Q22 18 40 18 Q58 18 56 40 Q60 52 64 58 Q56 56 54 46" fill="#e8c35a"/><circle cx="40" cy="37" r="14" fill="#f3cfb0"/><path d="M26 32 Q36 20 54 30 Q50 22 40 21 Q28 22 26 32 Z" fill="#e8c35a"/><circle cx="35" cy="37" r="1.6" fill="#3a2716"/><circle cx="45" cy="37" r="1.6" fill="#3a2716"/><path d="M35 44 Q40 48 45 44" stroke-width="1.6"/><rect x="54" y="60" width="10" height="16" rx="2" fill="#a78bfa"/>`,
@@ -246,6 +285,7 @@ window.DTMedia = (() => {
     if (variant === "atrium") return cctvAtrium(canvas);
     if (variant === "deck") return cctvDeck(canvas);
     if (variant === "bos") return cctvBos(canvas);
+    if (variant === "camping") return cctvCamping(canvas);
     const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
     let raf = 0, t0 = performance.now();
     const LOOP = 14000;
@@ -386,6 +426,38 @@ window.DTMedia = (() => {
       ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("CAM SB-4 · IR · SPROOKJESBOS", 16, 52);
       if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
       ctx.fillStyle = "#e6f0ea"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText("REC", W - 76, 32);
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }
+
+
+  // CCTV clip for the family case: barrier camera of a sunny campsite, a white van with a lady in a red coat
+  function cctvCamping(canvas) {
+    const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
+    let raf = 0; const t0 = performance.now(), LOOP = 12000;
+    function frame(now) {
+      const s = ((now - t0) % LOOP) / 1000;
+      ctx.fillStyle = "#b9d3e0"; ctx.fillRect(0, 0, W, 140); ctx.fillStyle = "#d8c49a"; ctx.fillRect(0, 140, W, H);
+      ctx.fillStyle = "#9a9a8a"; ctx.fillRect(0, 210, W, 90);
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = "#7a5a3a"; ctx.fillRect(60 + i * 170, 40, 8, 110); ctx.fillStyle = "#3f7a3a"; ctx.beginPath(); ctx.arc(64 + i * 170, 40, 34, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#f2f2ee"; ctx.fillRect(470, 120, 130, 70); ctx.fillStyle = "#555"; ctx.font = "bold 16px IBM Plex Mono, monospace"; ctx.fillText("RECEPCIÓN", 486, 160);
+      const open = s > 2 && s < 9; ctx.save(); ctx.translate(430, 230); ctx.rotate(open ? -1.3 : 0); ctx.fillStyle = "#e33"; ctx.fillRect(0, -4, 160, 8); ctx.fillStyle = "#fff"; for (let k = 0; k < 160; k += 40) ctx.fillRect(k + 20, -4, 20, 8); ctx.restore();
+      const stop = 280, x = s < 4 ? -200 + s / 4 * (stop + 200) : s < 7 ? stop : stop + (s - 7) * 140;
+      ctx.fillStyle = "#f4f4f4"; ctx.fillRect(x, 200, 190, 80); ctx.fillRect(x + 150, 214, 60, 66); ctx.fillStyle = "#9cc4dc"; ctx.fillRect(x + 160, 222, 40, 26);
+      ctx.fillStyle = "#c8c8c8"; ctx.font = "12px IBM Plex Sans, sans-serif"; ctx.fillText("…to Mo…", x + 60, 246);
+      ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(x + 40, 282, 14, 0, 7); ctx.arc(x + 165, 282, 14, 0, 7); ctx.fill();
+      ctx.fillStyle = "#ffd200"; ctx.fillRect(x + 175, 262, 32, 10); ctx.fillStyle = "#111"; ctx.font = "bold 8px monospace"; ctx.fillText("..-VK-..", x + 177, 270);
+      if (s > 4.2 && s < 6.8) { const px = x + 100, py = 250 - Math.min(1, (s - 4.2)) * 6; ctx.fillStyle = "#d93a2a"; ctx.fillRect(px - 8, py - 20, 16, 26); ctx.fillStyle = "#eee"; ctx.beginPath(); ctx.arc(px, py - 28, 8, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#d93a2a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px + 6, py - 14); ctx.lineTo(px + 22 + Math.sin(s * 12) * 3, py - 24); ctx.stroke(); }
+      const img = ctx.getImageData(0, 0, W, H), d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 30; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+      ctx.putImageData(img, 0, 0);
+      const sec = 48 * 60 + Math.floor(s * 30);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText(`SÁB 07:${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`, 16, 30);
+      ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("CAM 1 · BARRERA · LOS NARANJOS", 16, 52);
+      if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);

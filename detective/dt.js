@@ -133,6 +133,36 @@ const CASES = {
     end:{media:"peperkoek", title:"Het sprookje is terug", text:"Doornroosje, het mandje en het spinnewiel zijn ongedeerd teruggevonden. Het park gaat om tien uur gewoon open."},
     solvedPhone:"Goed speurwerk! Het sprookje is gered en het park gaat om tien uur gewoon open. Kijk op het hoofdscherm voor het hele verhaal.",
   },
+  familie: {
+    title:"Waar is oma Nelleke?", file:"Dossier Familie · Dénia", icon:"🚐",
+    blurb:"Tijdens een campertrip in Spanje is oma Nelleke ontvoerd. Een familiezaak, met de familie als personages.",
+    roles:{A:"Jij hebt het bewijs uit Spanje: de brieven van de ontvoerders, de campingcamera, de analyse van het losgeld en de facturen van de aannemer.",
+           B:"Jij hebt de familie en de context: Olofs verklaring, wie is wie, de familie-app en een boze recensie."},
+    suspects:{
+      olof:     {name:"Opa Olof", role:"Zit nog bij de camper in Spanje", line:"Heeft altijd een anekdote van vroeger", color:"#c2621f", init:"OL", keys:["olof_hasj", "olof_final"]},
+      lennart:  {name:"Lennart", role:"Jongste zoon, getrouwd met Kevin", line:"Verbouwt al anderhalf jaar met aannemer Sergio", color:"#2f5fd0", init:"LE", keys:["lennart_sergio"]},
+      christie: {name:"Christie", role:"Oudste dochter, moeder van Sef", line:"Haar vriend Mo is autohandelaar", color:"#9d3c8f", init:"CH", keys:["christie_mo"]},
+      martine:  {name:"Martine", role:"Middelste dochter, woont met Martijn", line:"Powerwalkjuf en keeperstrainer", color:"#2f8a52", init:"MA", keys:["martine_club"]},
+    },
+    unknown:{key:"olof_final", pre:"De ontvoerders", preLine:"Schrijven brieven in het Nederlands", name:"Ramón Ortega & co", line:"Opgepakt in Casa Tulipán",
+      phone:"Oma Nelleke is gevonden! Tijd om samen het dossier te openen."},
+    lobbyScene:"camping", scene:"camping", sceneTitle:"Camping Los Naranjos, Dénia",
+    slides:[
+      {media:"camping", kicker:"Zaterdagochtend · Dénia, Spanje", title:"Oma Nelleke is verdwenen",
+       text:"Olof en Nelleke staan met de camper op een zonnige camping aan de Costa Blanca. Om 07:40 gaat Olof brood halen. Als hij terugkomt, staat de deur open. Nelleke is weg."},
+      {media:"losgeld", kicker:"Wat we weten", title:"Olof weet wel waarom",
+       facts:"Nelleke is ontvoerd van plek 42\nDe ontvoerders willen 50.000 euro\n\"Olof weet wel waarom\", staat in de brief\nOlof zit nog bij de camper\nDe kinderen zijn in Nederland"},
+      {suspects:true, kicker:"De familie", title:"Iedereen verzwijgt wel iets"},
+      {rules:true, kicker:"Jullie opdracht", title:"Breng oma thuis", last:"Allebei klaar? Dan opent het dossier. Wie zit erachter, waarom, en waar is Nelleke?"},
+    ],
+    dossier:[
+      {k:"k1", q:"Koppeling 1 · Wie zit erachter?", o:[["sergio", "Aannemer Sergio, in zijn eentje"], ["mo", "Mo, om zijn schulden af te betalen"], ["netwerk", "Ramón Ortega, met zijn zoon Javier, neef Sergio en Ria"], ["ria", "Ria van De Snelle Stappers, uit wraak op Martine"], ["olof", "Olof zelf, voor het geld"]]},
+      {k:"k2", q:"Koppeling 2 · Waarom?", o:[["auto", "Wraak omdat Mo een slechte bus verkocht"], ["schuld", "Een oude schuld van Olof uit 1989"], ["verbouwing", "Om de verbouwing van Lennart te kunnen betalen"], ["getuige", "Nelleke had op de camping iets gezien wat ze niet mocht zien"]]},
+      {k:"k3", q:"Koppeling 3 · Waar is Nelleke?", o:[["haven", "Op een boot in de haven van Dénia"], ["garage", "In de garage van Mo's Auto's"], ["finca", "In Casa Tulipán, een half verbouwde finca bij Jávea"], ["camper", "In een andere camper op dezelfde camping"]]},
+    ],
+    end:{media:"finca", title:"Oma Nelleke is vrij", text:"De politie vond Nelleke in Casa Tulipán, gezond en scherp. De ontvoerders waren blij dat ze werden opgepakt."},
+    solvedPhone:"Goed gedaan! Oma Nelleke is vrij. Kijk op het hoofdscherm voor het hele verhaal.",
+  },
 };
 const C = () => CASES[(S && S.case) || "sporthal"] || CASES.sporthal;
 const SUS = () => C().suspects;
@@ -192,7 +222,7 @@ const unlocked = k => S && S.unlocked.includes(k);
 
 // ---------- shared rendering helpers ----------
 function evidenceBody(e) {
-  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck", cctv4:"bos"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
+  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck", cctv4:"bos", cctv5:"camping"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
   let body;
   if (e.kind === "log") body = `<div class="doc log">${esc(e.body)}</div>`;
   else if (e.kind === "chat") body = `<div class="chatdoc">${e.body.split("\n").map(l => {
@@ -232,8 +262,8 @@ function home() {
   if (code) return joinScreen(code);
   app.innerHTML = `<div class="tape"></div><div class="wrap stack">
     <a class="back" href="../">← Alle games</a>
-    <div class="hero"><h1>Detective</h1><div class="case">Vier zaken · twee rechercheurs · één hoofdscherm</div>
-      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b>, de komische <b>De Blauwe Ster van de Nordlicht</b> of <b>Het Verdwenen Sprookje</b>.</p></div>
+    <div class="hero"><h1>Detective</h1><div class="case">Vijf zaken · twee rechercheurs · één hoofdscherm</div>
+      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b>, de komische <b>De Blauwe Ster van de Nordlicht</b>, <b>Het Verdwenen Sprookje</b> of de familiezaak <b>Waar is oma Nelleke?</b>.</p></div>
     <button class="choice" data-a="host"><span class="ic">📺</span><span><b>Hoofdscherm</b><span class="muted">Open dit op een laptop of tv. Iedereen in de kamer volgt hier de updates, beelden en verhoren, met geluid.</span></span></button>
     <button class="choice" data-a="join"><span class="ic">🕵️</span><span><b>Ik ben rechercheur</b><span class="muted">Open dit op je telefoon. Met twee rechercheurs: kies de Analist of de Ondervrager.</span></span></button>
   </div>`;
@@ -377,7 +407,7 @@ function hostRoom() {
 function hostEnd() {
   const s = S, ok = s.phase === "solved";
   if (!s.report && !reportAsked) { reportAsked = true; fn({action:"report", code:s.code, host:session.token}).then(load).catch(() => { reportAsked = false; }); }
-  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Wat er gebeurde|Waar het sprookje was|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
+  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Wat er gebeurde|Waar het sprookje was|Waar Nelleke was|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
   app.innerHTML = `<div class="tape"></div><div class="screen">${hostBar()}
     <div class="verdict ${ok ? "ok" : "no"}">${ok ? "Zaak opgelost" : "Zaak niet opgelost"}</div>
     <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start">
