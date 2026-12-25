@@ -3,6 +3,39 @@
 window.DTMedia = (() => {
   // ---------- pictures ----------
   const scenes = {
+    sprookjesbos: `<svg viewBox="0 0 800 450" role="img" aria-label="Een mistig sprookjesbos bij dageraad, met paddenstoelen en een kronkelpad">
+      <defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset=".7" stop-color="#4b4a6b"/><stop offset="1" stop-color="#8d7a8f"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#fsky)"/>
+      ${Array.from({length: 9}, (_, i) => `<path d="M${i * 100 - 20} 360 L${i * 100 + 40} ${90 + (i % 3) * 30} L${i * 100 + 100} 360 Z" fill="#1d2b25" opacity="${.55 + (i % 2) * .2}"/>`).join("")}
+      ${Array.from({length: 7}, (_, i) => `<rect x="${30 + i * 120}" y="150" width="${14 + (i % 2) * 8}" height="230" fill="#22191a"/>`).join("")}
+      <path d="M330 450 C380 400 300 360 400 330 C480 305 430 290 470 270" stroke="#c8b79a" stroke-width="44" fill="none" opacity=".75"/>
+      <rect y="300" width="800" height="70" fill="#e5e7eb" opacity=".22"/><rect y="260" width="800" height="40" fill="#e5e7eb" opacity=".12"/>
+      ${[[140, 380, 1], [210, 395, .7], [640, 385, 1.2], [700, 400, .8]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-6" y="-4" width="12" height="22" rx="4" fill="#f5f0e6"/><path d="M-26 -2 C-24 -28 24 -28 26 -2 Z" fill="#c2312f"/><circle cx="-10" cy="-12" r="3.5" fill="#fff"/><circle cx="8" cy="-16" r="3" fill="#fff"/><circle cx="14" cy="-6" r="2.5" fill="#fff"/></g>`).join("")}
+      <g transform="translate(560 180)"><circle r="10" fill="#e8d9b5"/><circle cx="-4" cy="-2" r="3" fill="#1f2937"/><circle cx="4" cy="-2" r="3" fill="#1f2937"/><path d="M-12 -8 L-6 -14 M12 -8 L6 -14" stroke="#e8d9b5" stroke-width="3"/></g>
+      <text x="400" y="70" fill="#f3e9d2" font-family="Special Elite,Courier New,monospace" font-size="30" text-anchor="middle">Sprookjesbos · 06:40</text>
+    </svg>`,
+    briefje: `<svg viewBox="0 0 800 450" role="img" aria-label="Het briefje bij de Wensput, met paarse inkt en de afdruk van een glitterhoesje">
+      <rect width="800" height="450" fill="#3a4a3f"/>
+      <ellipse cx="160" cy="380" rx="140" ry="40" fill="#5b6b5f"/><rect x="40" y="250" width="240" height="130" fill="#7d6f63"/>${Array.from({length: 6}, (_, i) => `<rect x="${44 + i * 40}" y="${255 + (i % 2) * 30}" width="36" height="26" fill="#9a8b7d" stroke="#5a4e44"/>`).join("")}
+      <path d="M60 250 V150 H260 V250" stroke="#4a3c30" stroke-width="10" fill="none"/><path d="M40 150 L160 90 L280 150 Z" fill="#7a2e2a"/>
+      <g transform="translate(520 220) rotate(-6)"><rect x="-190" y="-130" width="380" height="250" fill="#f6efdc"/>
+        <text x="-160" y="-60" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8">Om twaalf uur</text>
+        <text x="-160" y="-15" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8"><tspan text-decoration="line-through">verdwijd</tspan> verdwijnt</text>
+        <text x="-160" y="30" font-family="Special Elite,Courier New,monospace" font-size="27" fill="#6b21a8">het hele sprookje.</text>
+        <rect x="70" y="50" width="90" height="56" rx="12" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="3 4"/>${Array.from({length: 16}, (_, i) => `<circle cx="${82 + (i % 4) * 22}" cy="${60 + Math.floor(i / 4) * 12}" r="2" fill="#a78bfa"/>`).join("")}
+        <path d="M115 92 c-6 -8 -16 0 0 10 c16 -10 6 -18 0 -10" fill="#f472b6"/></g>
+      <rect x="560" y="370" width="210" height="54" fill="#fff" stroke="#111" stroke-width="2"/><text x="574" y="394" font-family="IBM Plex Mono,monospace" font-size="15" fill="#111">BEWIJS #2 · WENSPUT</text><text x="574" y="414" font-family="IBM Plex Mono,monospace" font-size="13" fill="#6b21a8">paarse vulpeninkt</text>
+    </svg>`,
+    peperkoek: `<svg viewBox="0 0 800 450" role="img" aria-label="Een peperkoekhuisje in het bos; onder een dekentje binnen steken een mandje en een spinnewiel uit">
+      <rect width="800" height="450" fill="#2b2433"/><rect y="370" width="800" height="80" fill="#3d3328"/>
+      <path d="M220 370 V220 L400 110 L580 220 V370 Z" fill="#b5713b"/><path d="M200 230 L400 100 L600 230" stroke="#f8fafc" stroke-width="18" fill="none" stroke-linejoin="round"/>
+      ${Array.from({length: 9}, (_, i) => `<circle cx="${250 + i * 38}" cy="${235 + (i % 2) * 6}" r="9" fill="${["#ef4444", "#22c55e", "#facc15"][i % 3]}"/>`).join("")}
+      <path d="M350 370 V320 A50 50 0 0 1 450 320 V370 Z" fill="#5b3a1e"/><rect x="250" y="270" width="70" height="56" fill="#fde68a" opacity=".85"/><rect x="480" y="270" width="70" height="56" fill="#fde68a" opacity=".85"/>
+      <path d="M262 312 q22 -22 46 0 Z" fill="#94a3b8"/><circle cx="515" cy="300" r="20" fill="none" stroke="#7c4a24" stroke-width="5"/><path d="M515 280 V320 M495 300 H535" stroke="#7c4a24" stroke-width="3"/>
+      <path d="M278 300 q8 -14 16 0" stroke="#7c4a24" stroke-width="3" fill="none"/><rect x="270" y="300" width="32" height="14" rx="4" fill="#a16207"/>
+      ${Array.from({length: 14}, (_, i) => `<rect x="${230 + i * 25}" y="${360 - (i % 3) * 4}" width="16" height="10" rx="3" fill="#f8fafc" opacity=".9"/>`).join("")}
+      <text x="400" y="70" fill="#F5C518" font-family="Oswald,Arial Narrow,sans-serif" font-size="32" font-weight="700" text-anchor="middle" letter-spacing="3">GEVONDEN!</text>
+    </svg>`,
     schip: `<svg viewBox="0 0 800 450" role="img" aria-label="Cruiseschip MS Nordlicht 's nachts op zee">
       <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071228"/><stop offset="1" stop-color="#1a2d52"/></linearGradient></defs>
       <rect width="800" height="450" fill="url(#nsky)"/>
@@ -150,6 +183,7 @@ window.DTMedia = (() => {
   function cctv(canvas, variant) {
     if (variant === "atrium") return cctvAtrium(canvas);
     if (variant === "deck") return cctvDeck(canvas);
+    if (variant === "bos") return cctvBos(canvas);
     const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
     let raf = 0, t0 = performance.now();
     const LOOP = 14000;
@@ -255,6 +289,41 @@ window.DTMedia = (() => {
       ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("CAM 8-A · ACHTERDEK", 16, 52);
       if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
       ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText("REC", W - 76, 32);
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }
+
+
+  // CCTV clip for the Sprookjesbos case: infrared, a red-caped figure with a ring light pushes a bed along the path
+  function cctvBos(canvas) {
+    const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
+    let raf = 0; const t0 = performance.now(), LOOP = 12000;
+    function frame(now) {
+      const s = ((now - t0) % LOOP) / 1000;
+      ctx.fillStyle = "#1c2420"; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 7; i++) { ctx.fillStyle = "#121915"; ctx.fillRect(30 + i * 95, 40, 16 + (i % 2) * 8, 230); ctx.beginPath(); ctx.arc(38 + i * 95, 50, 50, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#4d5a50"; ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(320, 250, 640, 290); ctx.lineTo(640, 340); ctx.quadraticCurveTo(320, 300, 0, 350); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#3b4540"; ctx.fillRect(520, 150, 90, 120); ctx.beginPath(); ctx.moveTo(510, 150); ctx.lineTo(565, 100); ctx.lineTo(620, 150); ctx.fill();
+      const x = -120 + (s / LOOP * 1000) * 820, y = 300 - Math.sin(x / 640 * 3.1) * 20;
+      ctx.fillStyle = "#8f9b94"; ctx.fillRect(x - 70, y - 22, 66, 12); ctx.beginPath(); ctx.arc(x - 64, y - 26, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = "#0b0f0d"; ctx.beginPath(); ctx.arc(x - 66, y - 6, 5, 0, 7); ctx.arc(x - 10, y - 6, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = "#606d66"; ctx.beginPath(); ctx.moveTo(x, y - 60); ctx.lineTo(x + 18, y); ctx.lineTo(x - 14, y); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 2, y - 62, 9, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#606d66"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 8, y - 40); ctx.lineTo(x + 30, y - 72); ctx.stroke();
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 34, y - 78, 8, 0, 7); ctx.stroke();
+      const g = ctx.createRadialGradient(x + 34, y - 78, 2, x + 34, y - 78, 60); g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.fillRect(x - 30, y - 140, 130, 130);
+      if (Math.floor(s * 1.5) % 4 === 0) { ctx.fillStyle = "#e6f0ea"; ctx.beginPath(); ctx.arc(300, 120, 3, 0, 7); ctx.arc(312, 120, 3, 0, 7); ctx.fill(); }
+      const img = ctx.getImageData(0, 0, W, H), d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 46; d[i] += n * .8; d[i + 1] += n; d[i + 2] += n * .8; }
+      ctx.putImageData(img, 0, 0);
+      ctx.fillStyle = "rgba(0,0,0,.2)"; for (let yy = 0; yy < H; yy += 3) ctx.fillRect(0, yy, W, 1);
+      const sec = 10 + Math.floor(s * 17);
+      ctx.fillStyle = "#e6f0ea"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText(`29-12-2026 03:${String(2 + Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`, 16, 30);
+      ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("CAM SB-4 · IR · SPROOKJESBOS", 16, 52);
+      if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#e6f0ea"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText("REC", W - 76, 32);
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);

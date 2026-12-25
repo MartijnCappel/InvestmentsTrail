@@ -95,11 +95,12 @@ Database: tabellen `qz_*` in hetzelfde Supabase-project als Kerstbanaan en Weerw
 
 ## Detective
 
-Een AI-detective voor 2 rechercheurs (~45 min) met drie zaken, te kiezen in de wachtkamer van het hoofdscherm. Staat op `detective/`.
+Een AI-detective voor 2 rechercheurs (~45 min) met vier zaken, te kiezen in de wachtkamer van het hoofdscherm. Staat op `detective/`.
 
 1. **Moord in sporthal De Kolk** – een handbaltrainster doodgeslagen in de krachthonk.
 2. **De Diamanten Kerstpiek** – de duurste kerstpiek ooit verdwenen uit het Rijksmuseum (fictief verhaal). Wie, hoe, en waar is de piek nu?
 3. **De Blauwe Ster van de Nordlicht** (komisch) – black-out op een cruiseschip, een verdwenen collier, een diva met een poedel en een verdwenen assistent.
+4. **Het Verdwenen Sprookje** (grappig, met een snufje griezelig) – vroeg in de ochtend is er van alles verdwenen uit het Sprookjesbos van de Efteling (fictief verhaal).
 
 - **Hoofdscherm** (laptop/tv): QR-code, briefing met beelden en geluid, daarna live updates, getoonde bewijsstukken (foto's, bewakingsvideo), live verhoren, verdachtenbord en timer.
 - **Twee telefoons:** de *Analist* (logboeken, passen, camera's, forensisch) en de *Ondervrager* (getuigen, chats, e-mail, administratie). Elk ziet alleen zijn eigen bewijs.
@@ -108,6 +109,7 @@ Een AI-detective voor 2 rechercheurs (~45 min) met drie zaken, te kiezen in de w
 - **Oplossing sporthal (spoiler):** de onbekende huurder ("R. Dekker – Iron Core Bootcamp") is de dader; het frauduleuze huurcontract; zaalbeheerder Henk is medeplichtig aan de doofpot.
 - **Oplossing cruise (spoiler):** geen diefstal maar verzekeringsfraude door weduwe Constance van Lier met elektricien Joris; het collier was al jaren nep en ging overboord; assistent Mila zit als getuige in de wasserij op dek 2 (`supabase/detective_cruise.sql`).
 - **Oplossing kerstpiek (spoiler):** restaurator Isabel Verhoef en decorateur Kasper Mulder samen; vitrine in onderhoudsmodus en de echte piek 's nachts verwisseld met een replica; de piek zit in de top van de kerstboom in het Atrium.
+- **Oplossing sprookje:** bewust niet in deze README, zodat de makers de zaak zelf kunnen spelen. Spoilers staan in `supabase/detective_sprookjes.sql` en `cases.ts`.
 
 Techniek: tabellen `dt_*` in het Lost Strategy-project (`supabase/detective.sql`, daarna `supabase/detective_cases.sql` voor meerdere zaken), Edge Function `detective` (`supabase/functions/detective/index.ts` + `cases.ts` met de verhalen en verdachtenprofielen). Een nieuwe zaak toevoegen: een rij in `dt_cases`, bewijs en doorbraken met die `case_id`, profielen in `cases.ts` en de teksten/dossiervragen in `CASES` in `detective/dt.js`.
 **AI aanzetten:** zet in Supabase bij *Edge Functions → Secrets* het geheim `ANTHROPIC_API_KEY`. Optioneel `DETECTIVE_MODEL` (standaard `claude-haiku-5-5`). Zonder sleutel antwoorden verdachten met uitgeschreven standaardteksten.

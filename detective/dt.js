@@ -103,6 +103,36 @@ const CASES = {
     end:{media:"wasserij", title:"Mila is gevonden!", text:"Tussen de handdoeken in de wasserij op dek 2. Ze is geen dief maar getuige: ze ontdekte dat de Blauwe Ster al jaren nep was."},
     solvedPhone:"Goed speurwerk! Er was geen diefstal maar verzekeringsfraude. Mevrouw Van Lier en Joris zijn aangehouden, en Mila zit veilig met een kop thee in de bemanningskantine.",
   },
+  sprookjes: {
+    title:"Het Verdwenen Sprookje", file:"Dossier 2026-1229", icon:"🍄",
+    blurb:"Vroeg in de ochtend in het Sprookjesbos van de Efteling: Doornroosje is weg. Grappig, met een snufje griezelig.",
+    roles:{A:"Jij hebt het digitale en fysieke bewijs: het pasjeslog, de nachtcamera, het forensisch rapport, de social-media-planner en het kostuumregister.",
+           B:"Jij hebt de mensen en de context: verklaringen, het personeelsrooster, de kantinepraat en de e-mails."},
+    suspects:{
+      gerrit: {name:"Gerrit Smulders", role:"Verteller, over 3 dagen met pensioen", line:"Wil helemaal niet weg", color:"#7c4a24", init:"GS", keys:["gerrit_pen"]},
+      bennie: {name:"Bennie de Bruin", role:"Hovenier en kabouterschilder", line:"Mopperend, dertig jaar in het bos", color:"#2f8a52", init:"BB", keys:["bennie_nacht"]},
+      fenna:  {name:"Fenna Kuipers", role:"Stagiaire marketing", line:"Superenthousiast, wil overal helpen", color:"#c2367a", init:"FK", keys:["fenna_account", "fenna_final"]},
+      ingrid: {name:"Ingrid Haverkamp", role:"Manager Sprookjesbos", line:"Wil het bos 'vernieuwen'", color:"#2f5fd0", init:"IH", keys:["ingrid_mail"]},
+    },
+    unknown:{key:"fenna_final", pre:"Figuur in rode cape", preLine:"Gezien op de nachtcamera, 03:02", name:"De rode cape", line:"Ontmaskerd",
+      phone:"De figuur in de rode cape is ontmaskerd. Tijd om samen het dossier te openen!"},
+    lobbyScene:"sprookjesbos", scene:"sprookjesbos", sceneTitle:"Het Sprookjesbos, 06:40",
+    slides:[
+      {media:"sprookjesbos", kicker:"Dinsdag 29 december 2026 · 06:40", title:"Paniek in het Sprookjesbos",
+       text:"Het is nog donker en mistig. De ochtendploeg loopt hun ronde, en overal klopt iets niet. Er kraakt wat. Ergens roept een uil."},
+      {media:"briefje", kicker:"Wat er weg is", title:"Om twaalf uur verdwijnt het hele sprookje",
+       facts:"Doornroosje is uit haar bed verdwenen\nHet mandje van Roodkapje is weg\nHet spinnewiel is weg\nBij de Wensput ligt een briefje in paarse inkt\nOm 10:00 gaat het park open"},
+      {suspects:true, kicker:"De verdachten", title:"Vier mensen kennen dit bos op hun duimpje"},
+      {rules:true, kicker:"Jullie opdracht", title:"Red het sprookje", last:"Allebei klaar? Dan opent het dossier. Wie zit erachter, waarom, en waar is Doornroosje nu?"},
+    ],
+    dossier:[
+      {k:"k1", q:"Koppeling 1 · Wie zit erachter?", o:[["gerrit", "Gerrit, de verteller"], ["bennie", "Bennie, de hovenier"], ["fenna", "Fenna, de stagiaire marketing"], ["ingrid", "Ingrid, de manager"], ["heks", "De heks van Hans en Grietje"]]},
+      {k:"k2", q:"Koppeling 2 · Waarom?", o:[["pensioen", "Om te laten zien dat het bos niet zonder de verteller kan"], ["viraal", "Een nep-mysterie voor een virale campagne, om een vast contract te krijgen"], ["schermen", "Om de oude sprookjes te kunnen vervangen door touchscreens"], ["wraak", "Wraak, omdat iemand zijn kabouters had overgeschilderd"]]},
+      {k:"k3", q:"Koppeling 3 · Waar is Doornroosje nu?", o:[["wensput", "Op de bodem van de Wensput"], ["werkplaats", "Tussen de kabouters in de werkplaats van de hovenier"], ["peperkoek", "In het Peperkoekhuisje van Hans en Grietje"], ["depot", "In het decor-depot achter het park"]]},
+    ],
+    end:{media:"peperkoek", title:"Het sprookje is terug", text:"Doornroosje, het mandje en het spinnewiel zijn ongedeerd teruggevonden. Het park gaat om tien uur gewoon open."},
+    solvedPhone:"Goed speurwerk! Het sprookje is gered en het park gaat om tien uur gewoon open. Kijk op het hoofdscherm voor het hele verhaal.",
+  },
 };
 const C = () => CASES[(S && S.case) || "sporthal"] || CASES.sporthal;
 const SUS = () => C().suspects;
@@ -162,7 +192,7 @@ const unlocked = k => S && S.unlocked.includes(k);
 
 // ---------- shared rendering helpers ----------
 function evidenceBody(e) {
-  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
+  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck", cctv4:"bos"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
   let body;
   if (e.kind === "log") body = `<div class="doc log">${esc(e.body)}</div>`;
   else if (e.kind === "chat") body = `<div class="chatdoc">${e.body.split("\n").map(l => {
@@ -201,8 +231,8 @@ function home() {
   if (code) return joinScreen(code);
   app.innerHTML = `<div class="tape"></div><div class="wrap stack">
     <a class="back" href="../">← Alle games</a>
-    <div class="hero"><h1>Detective</h1><div class="case">Drie zaken · twee rechercheurs · één hoofdscherm</div>
-      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b> of de komische <b>De Blauwe Ster van de Nordlicht</b>.</p></div>
+    <div class="hero"><h1>Detective</h1><div class="case">Vier zaken · twee rechercheurs · één hoofdscherm</div>
+      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b>, de komische <b>De Blauwe Ster van de Nordlicht</b> of <b>Het Verdwenen Sprookje</b>.</p></div>
     <button class="choice" data-a="host"><span class="ic">📺</span><span><b>Hoofdscherm</b><span class="muted">Open dit op een laptop of tv. Iedereen in de kamer volgt hier de updates, beelden en verhoren, met geluid.</span></span></button>
     <button class="choice" data-a="join"><span class="ic">🕵️</span><span><b>Ik ben rechercheur</b><span class="muted">Open dit op je telefoon. Met twee rechercheurs: kies de Analist of de Ondervrager.</span></span></button>
   </div>`;
@@ -346,7 +376,7 @@ function hostRoom() {
 function hostEnd() {
   const s = S, ok = s.phase === "solved";
   if (!s.report && !reportAsked) { reportAsked = true; fn({action:"report", code:s.code, host:session.token}).then(load).catch(() => { reportAsked = false; }); }
-  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
+  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Wat er gebeurde|Waar het sprookje was|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
   app.innerHTML = `<div class="tape"></div><div class="screen">${hostBar()}
     <div class="verdict ${ok ? "ok" : "no"}">${ok ? "Zaak opgelost" : "Zaak niet opgelost"}</div>
     <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start">
