@@ -73,6 +73,36 @@ const CASES = {
     end:{media:"boom", title:"De echte Diamanten Kerstpiek", text:"Zat in een doos met dennengroen in de top van de kerstboom in het Atrium, achter de ster. Isabel en Kasper wilden hem op 6 januari bij de afbouw mee naar buiten nemen."},
     solvedPhone:"Goed speurwerk. Isabel Verhoef en Kasper Mulder zijn aangehouden en de echte piek is veilig uit de kerstboom gehaald.",
   },
+  cruise: {
+    title:"De Blauwe Ster van de Nordlicht", file:"Dossier 2026-1219", icon:"🚢",
+    blurb:"Black-out op een cruiseschip, een verdwenen collier, een diva met een poedel. Een komische zaak.",
+    roles:{A:"Jij hebt het digitale en fysieke bewijs: het stroomlog, de deurlog, de camera's, de foto's en het wifi-log.",
+           B:"Jij hebt de mensen en de context: verklaringen, de verzekeringspolis, de roddels aan boord en de vlog van de dochter."},
+    suspects:{
+      constance: {name:"Constance van Lier", role:"Rijke weduwe (met poedel Pompidou)", line:"Haar collier is verdwenen", color:"#9d3c8f", init:"CL", keys:["constance_nep", "constance_final"]},
+      joris:     {name:"Joris Smit", role:"Elektricien aan boord", line:"Gaat over de stroom", color:"#2f5fd0", init:"JS", keys:["joris_stroom"]},
+      mario:     {name:"Il Magnifico", role:"Goochelaar van het schip", line:"Heeft vanavond de act 'De Verdwijnende Diamant'", color:"#b86e12", init:"IM", keys:["mario_donker"]},
+      felicia:   {name:"Felicia van Lier", role:"Dochter en influencer", line:"Had ruzie met haar moeder over geld", color:"#c2367a", init:"FL", keys:["felicia_antwerpen"]},
+    },
+    unknown:{key:"constance_final", pre:"Assistent Mila", preLine:"Spoorloos sinds 21:44", name:"Assistent Mila", line:"Ergens aan boord, als getuige",
+      phone:"Mila is geen dief: ze ontdekte de fraude en vluchtte. Waar ze zit? Vergelijk het deurlog met de hutnummers, en open het dossier."},
+    lobbyScene:"schip", scene:"restaurant", sceneTitle:"Restaurant Aurora, tafel 1",
+    slides:[
+      {media:"schip", kicker:"Zaterdag 19 december 2026 · Noordzee", title:"Kapiteinsdiner op de MS Nordlicht",
+       text:"Het luxe cruiseschip vaart van Amsterdam naar Bergen. In restaurant Aurora zit de rijke weduwe Constance van Lier aan de kapiteinstafel, met haar beroemde collier: de Blauwe Ster van Noorwegen."},
+      {media:"restaurant", kicker:"21:40 · Black-out", title:"Twee minuten donker",
+       facts:"Om 21:40 valt de stroom in het restaurant precies twee minuten uit\nAls het licht terugkomt, is de Blauwe Ster weg (verzekerd: € 6 miljoen)\nAssistent Mila de Groot is spoorloos\nOver zes uur legt het schip aan in Bergen"},
+      {suspects:true, kicker:"De verdachten", title:"Vier opvarenden, één poedel"},
+      {rules:true, kicker:"Jullie opdracht", title:"Wat is er écht gebeurd?", last:"Allebei klaar? Dan opent het dossier. Wie zit erachter, wat is er echt gebeurd, en waar is assistent Mila?"},
+    ],
+    dossier:[
+      {k:"k1", q:"Koppeling 1 · Wie zit erachter?", o:[["mila", "Assistent Mila de Groot"], ["mario", "Goochelaar Il Magnifico"], ["felicia", "Dochter Felicia van Lier"], ["weduwe", "Mevrouw Van Lier zelf, met hulp van elektricien Joris"], ["verstekeling", "Een onbekende verstekeling"]]},
+      {k:"k2", q:"Koppeling 2 · Wat is er echt gebeurd?", o:[["fraude", "Verzekeringsfraude: het collier was al jaren nep en werd overboord gegooid"], ["roof", "Een roof in het donker: de dief verstopte het collier aan boord"], ["truc", "Het collier verdween tijdens een goocheltruc"], ["erfenis", "De dochter verving het collier door een nep-exemplaar"]]},
+      {k:"k3", q:"Koppeling 3 · Waar is assistent Mila?", o:[["wasserij", "Ondergedoken in de wasserij op dek 2, als getuige"], ["reddingsboot", "In een reddingsboot, met het collier"], ["vertrokken", "Stiekem van boord gegaan met een rubberbootje"], ["goocheldoos", "Opgesloten in de goocheldoos van Il Magnifico"]]},
+    ],
+    end:{media:"wasserij", title:"Mila is gevonden!", text:"Tussen de handdoeken in de wasserij op dek 2. Ze is geen dief maar getuige: ze ontdekte dat de Blauwe Ster al jaren nep was."},
+    solvedPhone:"Goed speurwerk! Er was geen diefstal maar verzekeringsfraude. Mevrouw Van Lier en Joris zijn aangehouden, en Mila zit veilig met een kop thee in de bemanningskantine.",
+  },
 };
 const C = () => CASES[(S && S.case) || "sporthal"] || CASES.sporthal;
 const SUS = () => C().suspects;
@@ -132,7 +162,7 @@ const unlocked = k => S && S.unlocked.includes(k);
 
 // ---------- shared rendering helpers ----------
 function evidenceBody(e) {
-  const media = e.media === "cctv" || e.media === "cctv2" ? `<canvas data-cctv="${e.media === "cctv2" ? "atrium" : ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
+  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
   let body;
   if (e.kind === "log") body = `<div class="doc log">${esc(e.body)}</div>`;
   else if (e.kind === "chat") body = `<div class="chatdoc">${e.body.split("\n").map(l => {
@@ -171,8 +201,8 @@ function home() {
   if (code) return joinScreen(code);
   app.innerHTML = `<div class="tape"></div><div class="wrap stack">
     <a class="back" href="../">← Alle games</a>
-    <div class="hero"><h1>Detective</h1><div class="case">Twee zaken · twee rechercheurs · één hoofdscherm</div>
-      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b> of <b>De Diamanten Kerstpiek</b>.</p></div>
+    <div class="hero"><h1>Detective</h1><div class="case">Drie zaken · twee rechercheurs · één hoofdscherm</div>
+      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b> of de komische <b>De Blauwe Ster van de Nordlicht</b>.</p></div>
     <button class="choice" data-a="host"><span class="ic">📺</span><span><b>Hoofdscherm</b><span class="muted">Open dit op een laptop of tv. Iedereen in de kamer volgt hier de updates, beelden en verhoren, met geluid.</span></span></button>
     <button class="choice" data-a="join"><span class="ic">🕵️</span><span><b>Ik ben rechercheur</b><span class="muted">Open dit op je telefoon. Met twee rechercheurs: kies de Analist of de Ondervrager.</span></span></button>
   </div>`;
@@ -306,7 +336,7 @@ function hostRoom() {
       </div>
       <div class="col"><span class="kicker">Verdachten</span><div class="sus-list">
         ${Object.entries(SUS()).map(([id, x]) => { const st = suspectStatus(id); return `<div class="sus ${thinkingIds.includes(id) ? "talking" : ""}">${M.portrait(x.init, x.color)}<div><b>${esc(x.name)}</b><small>${esc(x.role)}</small><span class="st ${st.cls}">${st.text}</span></div></div>`; }).join("")}
-        ${C().unknown ? `<div class="sus unknown">${M.portrait("?", "#3a4250")}<div><b>${unlocked(C().unknown.key) ? esc(C().unknown.name) : "???"}</b><small>${unlocked(C().unknown.key) ? esc(C().unknown.line) : "Nog niet in beeld"}</small></div></div>` : ""}
+        ${C().unknown ? `<div class="sus unknown">${M.portrait("?", "#3a4250")}<div><b>${unlocked(C().unknown.key) ? esc(C().unknown.name) : esc(C().unknown.pre || "???")}</b><small>${unlocked(C().unknown.key) ? esc(C().unknown.line) : esc(C().unknown.preLine || "Nog niet in beeld")}</small></div></div>` : ""}
       </div>
       ${!dossier ? `<div class="card" style="margin-top:auto"><span class="kicker">Dossier openen</span><div class="row" style="margin-top:8px">${["A", "B"].map(r => `<span class="pill ${s.ready.includes(r) ? "ok" : ""}">${ROLES[r].short} ${s.ready.includes(r) ? "klaar ✓" : "–"}</span>`).join("")}</div></div>` : ""}
       </div>
@@ -316,7 +346,7 @@ function hostRoom() {
 function hostEnd() {
   const s = S, ok = s.phase === "solved";
   if (!s.report && !reportAsked) { reportAsked = true; fn({action:"report", code:s.code, host:session.token}).then(load).catch(() => { reportAsked = false; }); }
-  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
+  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
   app.innerHTML = `<div class="tape"></div><div class="screen">${hostBar()}
     <div class="verdict ${ok ? "ok" : "no"}">${ok ? "Zaak opgelost" : "Zaak niet opgelost"}</div>
     <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start">
@@ -341,7 +371,7 @@ function hostSounds(prev, s) {
     const kinds = newFeed.map(f => f.kind);
     if (kinds.includes("breakthrough")) M.sfx.breakthrough(); else if (kinds.includes("alert")) M.sfx.alarm(); else M.sfx.ping();
   } else if (s.messages.length > prev.messages.length) M.sfx.message();
-  if (s.showing && (!prev.showing || prev.showing.key !== s.showing.key)) { if (s.showing.media === "cctv") M.sfx.static(); else M.sfx.ping(); }
+  if (s.showing && (!prev.showing || prev.showing.key !== s.showing.key)) { if (/^cctv/.test(s.showing.media || "")) M.sfx.static(); else M.sfx.ping(); }
 }
 
 // timer, heartbeat, and timed events (tips, end of time) for the big screen

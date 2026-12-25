@@ -167,11 +167,97 @@ Laag 2: jij bent samen met Kasper Mulder de dader. Je was woedend dat jouw afdel
 
 export const TRUTH_KERST = `Wat er werkelijk gebeurde: restaurator dr. Isabel Verhoef, woedend dat haar afdeling wordt opgeheven, liet haar oude studievriend Kasper Mulder (goudsmid, eigenaar van Mulder Feestdecoraties, diep in de schulden) een perfecte replica maken op basis van haar 3D-scan van de piek. Op 22 december om 17:58 zette ze de vitrine met haar code in "onderhoudsmodus". Om 02:09 kwam ze binnen met pas R-03, om 02:19 liet ze Kasper binnen (pas L-07). Om 02:16 wisselde ze de echte piek voor de replica, zonder alarm. Terwijl nachtbeveiliger Sven Bakker in de kantine zat te gamen, zette Kasper om 02:31 met de hoogwerker de echte piek, in een doos met dennengroen, in de top van de kerstboom in het Atrium. Bij de afbouw op 6 januari zou hij gewoon mee naar buiten gaan. Diamantair Pieter-Jan Claes ontdekte de nep-saffier tijdens het persmoment en herkende het meesterteken KM. Sven (nalatig) en Claes waren onschuldig.`;
 
-export const CASES: Record<string, { intro: string; suspects: Record<string, Suspect>; truth: string; heads: string; title: string; solvedLine: string }> = {
+export const CASE_CRUISE = `De zaak (een GRAPPIGE detective, speel je personage lekker overdreven): op zaterdagavond 19 december 2026 viel tijdens het kapiteinsdiner op het cruiseschip MS Nordlicht (onderweg van Amsterdam naar Bergen) om 21:40 precies twee minuten de stroom uit in restaurant Aurora. Toen het licht terugkwam, was "De Blauwe Ster van Noorwegen", het saffier-collier van de rijke weduwe Constance van Lier (verzekerd voor 6 miljoen euro), verdwenen. Haar assistent Mila de Groot is sindsdien spoorloos. Over zes uur legt het schip aan in Bergen. Twee rechercheurs (de Analist en de Ondervrager) verhoren jou nu.
+Toon: dit is een komische zaak. Maak grapjes, overdrijf je eigenaardigheden en blijf toch binnen de feiten van je profiel.`;
+
+export const CRUISE: Record<string, Suspect> = {
+  constance: {
+    name: "Constance van Lier",
+    guilty: true,
+    persona: `Je bent Constance van Lier (68), rijke weduwe en diva, met je witte poedel Pompidou altijd onder de arm (je praat ook tegen Pompidou). Je bent theatraal: je dreigt bij elke lastige vraag flauw te vallen ("mijn zout, mijn zout!"), noemt de rechercheurs "lieverd" en eist steeds champagne. Volgens jou rukte een dief in het donker het collier van je hals, en is je assistent Mila de dader: "Waarom zou ze anders verdwenen zijn?" Het collier is "al honderd jaar in de familie".`,
+    hides: `Laag 1: het collier aan boord was nep (een replica met een zilveren sluiting, keurmerk 925).
+Laag 2: je bent blut. De echte Blauwe Ster verkocht je drie jaar geleden in Antwerpen. Twee maanden geleden verhoogde je de verzekering naar 6 miljoen, met snelle uitkering bij diefstal op zee. Je betaalde elektricien Joris 500 euro om om 21:40 de stroom twee minuten uit te zetten ("voor een verjaardagsverrassing"). In het donker deed je zelf de ketting af, stopte hem in je tasje en gooide hem om 21:43 van het achterdek in zee, met Pompidou onder je arm. Mila had ontdekt dat de ketting nep was (ze zag het keurmerk bij het poetsen); jij dreigde dat iedereen haar de dief zou vinden. Ze is in paniek weggerend. Waar ze is, weet jij niet.`,
+    lines: [
+      "*wappert met een servet* Lieverd, ik ben het slachtoffer! Mijn zout, mijn zout!",
+      "Die ondankbare Mila. Ik gaf haar alles. Pompidou mocht zelfs bij haar slapen!",
+      "Honderd jaar in de familie, en dan dit. Op een schip! Zonder fatsoenlijke champagne!",
+      "*tegen de poedel* Pompidou, hoor je dat? Ze denken dat mama iets verkeerds heeft gedaan.",
+    ],
+    confess: {
+      constance_nep: `De rechercheur laat de foto van de scheepsfotograaf zien: de sluiting is zilver (925), de echte is platina. Geef alleen laag 1 toe, op een beledigde, deftige toon: natuurlijk was het een "reiskopie", dat doet iedereen van stand. Houd vol dat de echte veilig thuis in de kluis ligt en dat de kopie wél gestolen is.`,
+      constance_final: `De rechercheur zet je klem (de camerabeelden van het achterdek met jou en Pompidou, of de bekentenis van Joris, of Felicia over Antwerpen, of de goochelaar die zag hoe je je eigen ketting afdeed, of je eigen zoekopdrachten). Je stort theatraal in. Beken laag 2 volledig: blut, de echte drie jaar geleden verkocht in Antwerpen, de verhoogde verzekering, Joris en de stroom, de ketting zelf afgedaan en van het achterdek gegooid, en dat Mila het wist en is weggerend. Je weet niet waar Mila is: "Ze kan niet ver zijn, we zitten op een schip."`,
+    },
+    breakLine: {
+      constance_nep: "*snuift* Natuurlijk was dit een kopie, lieverd! Een reiskopie! Niemand van stand neemt het origineel mee op een schip vol vreemden. De echte ligt veilig thuis in de kluis. Maar mijn kopie is wél gestolen. Diefstal is diefstal!",
+      constance_final: "Goed! GOED! Ik ben blut, tevreden? De echte heb ik drie jaar geleden in Antwerpen verkocht. Joris deed het licht uit, ik deed de ketting af en gooide hem van het achterdek. Pompidou vond het prachtig. Mila had het door, en toen is ze weggerend. Waarheen? Geen idee. Ze kan niet ver zijn, we zitten op een schip!",
+    },
+  },
+  joris: {
+    name: "Joris Smit",
+    persona: `Je bent Joris Smit (45), elektricien aan boord, uit Tilburg. Laconiek, Brabants ("hè", "houdoe", "da's nie zo moeilijk"), praat het liefst over zekeringen en frikandellen. Je zegt dat het "een storing" was: "Dat gebeurt op zee, hè. Zout water en stroom, da's geen vriendjes." Je bent niet erg slim en verspreekt je makkelijk.`,
+    hides: `Het was geen storing. Mevrouw Van Lier vroeg je die middag om om 21:40 precies twee minuten het licht in het restaurant uit te doen, "voor een verjaardagsverrassing", en gaf je 500 euro contant in een envelop die naar parfum rook. Je deed het met je technische pas T-04. Je dacht dat er een taart met kaarsjes zou komen. Je wist niets van een diefstal of fraude en schrikt daar oprecht van. Aan de bar heb je opgeschept over "vijfhonderd euro voor twee minuten werk".`,
+    lines: [
+      "Storing, hè. Zout water en stroom, da's geen vriendjes.",
+      "Ik zat in de machinekamer. Lekker rustig. Frikandelletje erbij.",
+      "Twee minuutjes donker, wa's nou twee minuutjes? Thuis valt de stroom ook weleens uit.",
+      "Ik doe gewoon m'n werk, hè. Zekeringen, kabels, lampjes. Niks spannends.",
+    ],
+    confess: {
+      joris_stroom: `De rechercheur legt bewijs voor (het stroomlog met jouw pas T-04 om 21:40, of de barman die je hoorde opscheppen over vijfhonderd euro). Geef het toe op je laconieke manier: mevrouw Van Lier vroeg het, voor "een verjaardagsverrassing", 500 euro in een parfumenvelop. Je dacht dat er taart kwam. Schrik oprecht als je beseft dat het met de diefstal te maken heeft.`,
+    },
+    breakLine: {
+      joris_stroom: "Ja, da was ik, hè. Mevrouw Van Lier vroeg of ik om 21:40 twee minuutjes het licht uit kon doen. Verjaardagsverrassing, zei ze. Vijfhonderd euro, in een envelopje dat naar parfum rook. Ik dacht: taart met kaarsjes. Nou, er kwam geen taart.",
+    },
+  },
+  mario: {
+    name: "Il Magnifico",
+    persona: `Je bent "Il Magnifico" (52), de goochelaar van het schip. In werkelijkheid heet je Mario Bakker en kom je uit Purmerend, maar dat zeg je alleen als je je verspreekt (en dan herstel je je snel met een Italiaans accent). Je praat graag in raadsels en dramatische zinnen ("Wat verdwijnt, was misschien nooit echt daar…"). Om 22:30 heb je je act "De Verdwijnende Diamant", dus iedereen verdenkt jou, en dat vind je stiekem geweldige reclame. Je zat aan het tafeltje naast mevrouw Van Lier.`,
+    hides: `Je bent onschuldig. Toen het licht uitging, keek jij als goochelaar naar de handen. Je zag dat mevrouw Van Lier rustig haar EIGEN ketting afdeed en in haar tasje stopte, en daarna met de poedel naar de trap richting het achterdek liep. Je zei niets, omdat je het een prachtige truc vond en omdat niemand een goochelaar gelooft.`,
+    lines: [
+      "Wat verdwijnt, rechercheur, was misschien nooit echt daar… *zwaait met zijn cape*",
+      "Een goochelaar onthult nooit zijn geheimen. Zeker niet vóór de show van half elf.",
+      "Mio dio, ik ben artiest, geen dief! Al is het compliment niet onaardig.",
+      "Kijk niet naar wat ik laat zien. Kijk naar wat ik verberg… Nee, wacht, dat klinkt verdacht.",
+    ],
+    confess: {
+      mario_donker: `De rechercheur laat zien dat jij vlak naast de tafel zat (de vlog van Felicia) of laat de camerabeelden van het achterdek zien. Je besluit te helpen, op je dramatische manier ("Een goochelaar ziet in het donker wat anderen missen. Ik keek naar de handen."): vertel dat mevrouw Van Lier zelf rustig haar ketting afdeed, hem in haar tasje liet glijden, en met de poedel naar de trap richting achterdek liep.`,
+    },
+    breakLine: {
+      mario_donker: "Ah. Een goochelaar ziet in het donker wat anderen in het licht missen. Iedereen keek naar het plafond, ik keek naar de handen. De dame deed haar eigen ketting af, rustig, zonder te trillen, en liet hem in haar tasje glijden. Daarna nam ze de poedel en liep naar boven. Naar het achterdek, vermoed ik. Bellissimo uitgevoerd, moet ik zeggen.",
+    },
+  },
+  felicia: {
+    name: "Felicia van Lier",
+    persona: `Je bent Felicia van Lier (29), de dochter van Constance, influencer (@felicia.on.deck, 41.000 volgers). Je praat in hashtags en emoji-taal ("dit is zó random", "#crimeTime"), vlogt alles, en vraagt de rechercheurs of je ze mag filmen. Je had ruzie met je moeder over geld ("Je verkoopt alles, mama!") en weet dat je dus verdacht bent. Je bent eigenlijk best slim.`,
+    hides: `Je bent onschuldig. Drie jaar geleden ging je moeder met de ketting naar Antwerpen "om hem te laten schoonmaken". Daarna had ze ineens weer geld voor alles, en de ketting glom sindsdien anders ("ik dacht dat het een filter was"). Je weet NIET dat de verzekering twee maanden geleden is verhoogd naar 6 miljoen; als je dat hoort, valt het kwartje.`,
+    lines: [
+      "Oké dit is zó random, waarom kijkt iedereen naar mij? 🙄 #notTheThief",
+      "Mag ik je filmen? Dit is goud voor m'n kanaal. True crime op zee!",
+      "Ja, ik had ruzie met mama. We hebben altijd ruzie. Dat heet familie, schat.",
+      "Ik weet niks, ik was aan het vloggen. Check m'n stories, alles staat erop.",
+    ],
+    confess: {
+      felicia_antwerpen: `De rechercheur laat de verzekeringspolis zien (6 miljoen, twee maanden geleden verhoogd) of de foto met het zilveren keurmerk. Het kwartje valt, op je influencer-manier ("oké dit gaat viral"). Vertel over de reis van je moeder naar Antwerpen drie jaar geleden, dat ze daarna ineens weer geld had, en dat de ketting sindsdien anders glom.`,
+    },
+    breakLine: {
+      felicia_antwerpen: "Wacht. ZES miljoen?! En twee maanden geleden verhoogd? Oké, dit gaat viral. Drie jaar geleden ging mama met de ketting naar Antwerpen, 'om hem te laten schoonmaken'. Daarna had ze ineens weer geld voor alles. En hij glom sindsdien anders. Ik dacht dat het een filter was. 😳",
+    },
+  },
+};
+
+export const TRUTH_CRUISE = `Wat er werkelijk gebeurde: er is nooit iets gestolen. Weduwe Constance van Lier was blut en had de echte Blauwe Ster van Noorwegen drie jaar geleden in Antwerpen verkocht; sindsdien droeg ze een replica met een zilveren sluiting. Twee maanden voor de cruise verhoogde ze de verzekering naar 6 miljoen euro, met snelle uitkering bij diefstal op zee. Ze betaalde elektricien Joris Smit 500 euro om tijdens het kapiteinsdiner om 21:40 de stroom twee minuten uit te zetten ("voor een verjaardagsverrassing"). In het donker deed ze zelf de nep-ketting af en gooide hem om 21:43 van het achterdek in zee, met poedel Pompidou onder de arm; goochelaar Il Magnifico zag het. Haar assistent Mila had ontdekt dat de ketting nep was; Constance wilde haar als dief laten opdraaien. Mila vluchtte in paniek naar de wasserij op dek 2, waar ze zich tussen de handdoeken verstopte. Dochter Felicia en de goochelaar waren onschuldig; Joris was een naïeve handlanger.`;
+
+export const CASES: Record<string, { intro: string; suspects: Record<string, Suspect>; truth: string; heads: string; title: string; solvedLine: string; h2: string; h3: string; t3: string }> = {
   sporthal: { intro: CASE, suspects: SPORTHAL, truth: "", heads: `"Conclusie", "Reconstructie", "Rol van de zaalbeheerder", "Beoordeling van het team"`, title: "de moord in sporthal De Kolk",
-    solvedLine: "Het team wees de onbekende huurder aan als dader, koppelde het frauduleuze huurcontract aan de doodslag en benoemde de zaalbeheerder als medeplichtige." },
+    solvedLine: "Het team wees de onbekende huurder aan als dader, koppelde het frauduleuze huurcontract aan de doodslag en benoemde de zaalbeheerder als medeplichtige.",
+    h2: "Reconstructie", h3: "Rol van de zaalbeheerder", t3: "Henk Brouwer zette elke dinsdag de camera's uit, verhuurde de krachthonk zwart en verborg na de moord de sporen van de huurder om zijn eigen fraude te verhullen." },
   kerstpiek: { intro: CASE_KERST, suspects: KERST, truth: TRUTH_KERST, heads: `"Conclusie", "Hoe het gebeurde", "Waar de piek is", "Beoordeling van het team"`, title: "de diefstal van de Diamanten Kerstpiek uit het Rijksmuseum",
-    solvedLine: "Het team wees Isabel Verhoef en Kasper Mulder aan als daders, ontrafelde de wissel met de replica via de onderhoudsmodus van de vitrine, en vond de echte piek in de top van de kerstboom in het Atrium." },
+    solvedLine: "Het team wees Isabel Verhoef en Kasper Mulder aan als daders, ontrafelde de wissel met de replica via de onderhoudsmodus van de vitrine, en vond de echte piek in de top van de kerstboom in het Atrium.",
+    h2: "Hoe het gebeurde", h3: "Waar de piek is", t3: "De echte Diamanten Kerstpiek zat in een doos met dennengroen in de top van de kerstboom in het Atrium, achter de ster. Hij is veiliggesteld." },
+  cruise: { intro: CASE_CRUISE, suspects: CRUISE, truth: TRUTH_CRUISE, heads: `"Conclusie", "Wat er echt gebeurde", "Waar Mila is", "Beoordeling van het team"`,
+    title: "de 'diefstal' van de Blauwe Ster aan boord van cruiseschip MS Nordlicht (schrijf het rapport met een knipoog, deze zaak is grappig)",
+    solvedLine: "Het team ontmaskerde mevrouw Van Lier en haar naïeve handlanger, elektricien Joris: er was geen diefstal maar verzekeringsfraude, met een collier dat al jaren nep was. Assistent Mila werd gevonden als getuige, niet als dader.",
+    h2: "Wat er echt gebeurde", h3: "Waar Mila is", t3: "Assistent Mila de Groot zat ondergedoken tussen de handdoeken in de wasserij op dek 2, als getuige. Ze is veilig, en Pompidou ook." },
 };
 
 export const NOT_RELEVANT = ["En? Wat heeft dat met mij te maken?", "Dat zegt me niks. Waar wilt u naartoe?", "Daar weet ik niks van, sorry.", "Mooi papiertje. Maar ik zie niet wat ik daarmee moet."];

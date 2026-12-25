@@ -105,9 +105,7 @@ async function report(body: any) {
     [{ role: "user", content: facts }], 700);
   if (!text) {
     const conclusion = d.phase === "solved" ? kase.solvedLine : "Het team kwam niet tot de juiste conclusie.";
-    text = d.case === "kerstpiek"
-      ? `Conclusie\n${conclusion}\n\nHoe het gebeurde\n${truth}\n\nWaar de piek is\nDe echte Diamanten Kerstpiek zat in een doos met dennengroen in de top van de kerstboom in het Atrium, achter de ster. Hij is veiliggesteld.\n\nBeoordeling van het team\n${names}: ${found} van de 5 doorbraken, ${d.attempts} poging(en) bij het dossier.`
-      : `Conclusie\n${conclusion}\n\nReconstructie\n${truth}\n\nRol van de zaalbeheerder\nHenk Brouwer zette elke dinsdag de camera's uit, verhuurde de krachthonk zwart en verborg na de moord de sporen van de huurder om zijn eigen fraude te verhullen.\n\nBeoordeling van het team\n${names}: ${found} van de 5 doorbraken, ${d.attempts} poging(en) bij het dossier.`;
+    text = `Conclusie\n${conclusion}\n\n${kase.h2}\n${truth}\n\n${kase.h3}\n${kase.t3}\n\nBeoordeling van het team\n${names}: ${found} van de 5 doorbraken, ${d.attempts} poging(en) bij het dossier.`;
   }
   await db("dt_report_save", { p_game: d.game, p_report: text });
   return { ok: true, report: text };

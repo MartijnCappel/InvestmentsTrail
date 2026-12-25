@@ -53,7 +53,7 @@ window.HUB = {
     },
     {
       name: "Detective",
-      tagline: "Twee zaken: de moord in sporthal De Kolk en de diefstal van de Diamanten Kerstpiek uit het Rijksmuseum. Twee rechercheurs verhoren AI-verdachten.",
+      tagline: "Drie zaken: een moord in de sporthal, de Diamanten Kerstpiek uit het Rijksmuseum en een komische cruise-roof. Twee rechercheurs verhoren AI-verdachten.",
       url: "detective/",
       icon: "magnifier",
       colors: ["#3A4150", "#0E1116"],
