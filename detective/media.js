@@ -24,18 +24,7 @@ window.DTMedia = (() => {
   const label = (text, y = 58, size = 30) => `<g><path d="M${400 - text.length * size * .34 - 34} ${y - size + 2} H${400 + text.length * size * .34 + 34} l-14 ${size * .55} l14 ${size * .55} H${400 - text.length * size * .34 - 34} l14 ${-size * .55} Z" fill="#f3e6c6" stroke="${INK}" stroke-width="2.4"/><text x="400" y="${y + 6}" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="${size}" fill="${INK}">${text}</text></g>`;
 
   const scenes = {
-    duckstad: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaatje: een stad met huizen en een hoge toren vol gekleurde buizen, met een grote tekstballon: Waar zijn de kleuren?!">
-      <defs><pattern id="dot1" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".18"/></pattern></defs>
-      <rect width="800" height="450" fill="#7cc8f2"/><rect width="800" height="450" fill="url(#dot1)"/>
-      <circle cx="120" cy="90" r="46" fill="#ffd400" stroke="#111" stroke-width="5"/>
-      ${[[0, 250, 120, "#f26b5b"], [110, 210, 100, "#ffd400"], [200, 270, 90, "#6fcf73"], [520, 230, 110, "#f59e3b"], [620, 190, 90, "#e86aa0"], [700, 260, 100, "#6fa8ff"]].map(([x, y, w, c]) => `<g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="${x}" y="${y}" width="${w}" height="${450 - y}" fill="${c}"/><path d="M${x - 8} ${y} L${x + w / 2} ${y - 46} L${x + w + 8} ${y} Z" fill="#c0392b"/>${[0, 1].map(r => [0, 1].map(k => `<rect x="${x + 18 + k * (w / 2 - 6)}" y="${y + 28 + r * 60}" width="${w / 4}" height="32" fill="#fff8d6" stroke-width="4"/>`).join("")).join("")}</g>`).join("")}
-      <g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="330" y="90" width="140" height="360" fill="#e8e1d0"/><path d="M318 90 L400 20 L482 90 Z" fill="#c0392b"/>
-        <path d="M352 450 V110" stroke="#e3342f" stroke-width="16"/><path d="M400 450 V110" stroke="#ffd400" stroke-width="16"/><path d="M448 450 V110" stroke="#1f6fd1" stroke-width="16"/>
-        <path d="M352 450 V110 M400 450 V110 M448 450 V110" stroke-width="3" fill="none"/></g>
-      <g transform="translate(560 40)"><path d="M0 0 H220 Q236 0 236 16 V86 Q236 102 220 102 H70 L40 132 L46 102 H16 Q0 102 0 86 V16 Q0 0 16 0 Z" fill="#fff" stroke="#111" stroke-width="5"/><text x="118" y="44" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="32" fill="#111">WAAR ZIJN</text><text x="118" y="82" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="32" fill="#e3342f">DE KLEUREN?!</text></g>
-      <text x="230" y="170" font-family="Bangers, Impact, sans-serif" font-size="58" fill="#ffd400" stroke="#111" stroke-width="3" transform="rotate(-12 230 170)">SLUUURP!</text>
-      <rect x="4" y="4" width="792" height="442" fill="none" stroke="#111" stroke-width="8"/>
-    </svg>`,
+    duckstad: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaat van Duckstad van bovenaf: een wervelwind zuigt alle kleuren uit de stad weg naar een groot gebouw op een heuvel; de helft van de huizen is al zwart-wit."><image href="img/duckstad.jpg" width="800" height="450" preserveAspectRatio="xMidYMid slice"/></svg>`,
     toren: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaatje van de Kleurentoren: drie dikke kleurbuizen in rood, geel en blauw, met lege kleurmeters">
       <defs><pattern id="dot2" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".15"/></pattern></defs>
       <rect width="800" height="450" fill="#fff3c4"/><rect width="800" height="450" fill="url(#dot2)"/>
