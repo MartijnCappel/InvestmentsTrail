@@ -53,7 +53,7 @@ window.HUB = {
     },
     {
       name: "Detective",
-      tagline: "Vijf zaken: een moord in de sporthal, de Diamanten Kerstpiek, een komische cruise-roof, het verdwenen sprookje en de ontvoering van oma Nelleke. Twee rechercheurs verhoren AI-personages.",
+      tagline: "Zes zaken: een moord in de sporthal, de Diamanten Kerstpiek, een komische cruise-roof, het verdwenen sprookje, de ontvoering van oma Nelleke en paniek in Duckstad. Twee rechercheurs verhoren AI-personages.",
       url: "detective/",
       icon: "magnifier",
       colors: ["#3A4150", "#0E1116"],

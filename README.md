@@ -95,13 +95,14 @@ Database: tabellen `qz_*` in hetzelfde Supabase-project als Kerstbanaan en Weerw
 
 ## Detective
 
-Een AI-detective voor 2 rechercheurs (~45 min) met vijf zaken, te kiezen in de wachtkamer van het hoofdscherm. Staat op `detective/`.
+Een AI-detective voor 2 rechercheurs (~45 min) met zes zaken, te kiezen in de wachtkamer van het hoofdscherm. Staat op `detective/`.
 
 1. **Moord in sporthal De Kolk** – een handbaltrainster doodgeslagen in de krachthonk.
 2. **De Diamanten Kerstpiek** – de duurste kerstpiek ooit verdwenen uit het Rijksmuseum (fictief verhaal). Wie, hoe, en waar is de piek nu?
 3. **De Blauwe Ster van de Nordlicht** (komisch) – black-out op een cruiseschip, een verdwenen collier, een diva met een poedel en een verdwenen assistent.
 4. **Het Verdwenen Sprookje** (grappig, met een snufje griezelig) – vroeg in de ochtend is er van alles verdwenen uit het Sprookjesbos van de Efteling (fictief verhaal).
 5. **Waar is oma Nelleke?** (familiezaak, grappig) – oma Nelleke is tijdens een campertrip in Spanje ontvoerd; de detectives praten met Olof, Lennart, Christie en Martine (fictief verhaal met de familie als personages).
+6. **Paniek in Duckstad** (stripzaak, vrolijk) – alle kleuren van Duckstad zijn gestolen en alle strips zijn zwart-wit; vijf verdachten (fanverhaal; de beelden zijn eigen stripplaatjes, zonder de bekende figuren).
 
 - **Hoofdscherm** (laptop/tv): QR-code, briefing met beelden en geluid, daarna live updates, getoonde bewijsstukken (foto's, bewakingsvideo), live verhoren, verdachtenbord en timer.
 - **Twee telefoons:** de *Analist* (logboeken, passen, camera's, forensisch) en de *Ondervrager* (getuigen, chats, e-mail, administratie). Elk ziet alleen zijn eigen bewijs.
@@ -112,6 +113,7 @@ Een AI-detective voor 2 rechercheurs (~45 min) met vijf zaken, te kiezen in de w
 - **Oplossing kerstpiek (spoiler):** restaurator Isabel Verhoef en decorateur Kasper Mulder samen; vitrine in onderhoudsmodus en de echte piek 's nachts verwisseld met een replica; de piek zit in de top van de kerstboom in het Atrium.
 - **Oplossing familiezaak (spoiler):** een oude schuld van Olof uit 1989; Ramón Ortega met zoon Javier, neef Sergio en Ria; Nelleke zit in Casa Tulipán bij Jávea (`supabase/detective_familie.sql`).
 - **Oplossing familiezaak (spoiler):** een oude schuld van Olof uit 1989; Ramón Ortega met zoon Javier, neef Sergio en Ria; Nelleke zit in Casa Tulipán bij Jávea (`supabase/detective_familie.sql`).
+- **Oplossing Duckstad:** bewust niet in deze README. Spoilers staan in `supabase/detective_duckstad.sql` en `cases.ts`.
 - **Oplossing sprookje:** bewust niet in deze README, zodat de makers de zaak zelf kunnen spelen. Spoilers staan in `supabase/detective_sprookjes.sql` en `cases.ts`.
 
 Techniek: tabellen `dt_*` in het Lost Strategy-project (`supabase/detective.sql`, daarna `supabase/detective_cases.sql` voor meerdere zaken), Edge Function `detective` (`supabase/functions/detective/index.ts` + `cases.ts` met de verhalen en verdachtenprofielen). Een nieuwe zaak toevoegen: een rij in `dt_cases`, bewijs en doorbraken met die `case_id`, profielen in `cases.ts` en de teksten/dossiervragen in `CASES` in `detective/dt.js`.

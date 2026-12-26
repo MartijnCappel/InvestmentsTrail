@@ -163,6 +163,35 @@ const CASES = {
     end:{media:"finca", title:"Oma Nelleke is vrij", text:"De politie vond Nelleke in Casa Tulipán, gezond en scherp. De ontvoerders waren blij dat ze werden opgepakt."},
     solvedPhone:"Goed gedaan! Oma Nelleke is vrij. Kijk op het hoofdscherm voor het hele verhaal.",
   },
+  duckstad: {
+    title:"Paniek in Duckstad", file:"Dossier Duckstad · Zwart-Wit", icon:"💥",
+    blurb:"Alle kleuren van Duckstad zijn gestolen. De strips zijn zwart-wit. Wie zit erachter?",
+    roles:{A:"Jij hebt het bewijs uit de stad: de camera en stroommeter van de Kleurentoren, het spreukenboek, de bank en een verdachte advertentie.",
+           B:"Jij hebt de mensen en de context: het rooster van de toren, de krant, een tip van een buurman en een handleiding."},
+    suspects:{
+      jongens:  {name:"De Zware Jongens", role:"Drie broers, altijd samen", line:"Een beetje dom, stiekem lief", color:"#c0392b", init:"ZJ", keys:["jongens_nacht"]},
+      magica:   {name:"Zwarte Magica", role:"Tovenares", line:"Wil heel graag gevreesd worden", color:"#6c3fa0", init:"ZM", keys:["magica_spreuk"]},
+      guus:     {name:"Guus Geluk", role:"Heeft altijd geluk", line:"De enige die nog in kleur is", color:"#2e9e4f", init:"GG", keys:["guus_kluis"]},
+      dagobert: {name:"Dagobert Duck", role:"Eigenaar van de Kleurentoren", line:"Ziet overal geld in", color:"#d4a017", init:"DB", keys:["dagobert_camera"]},
+      donald:   {name:"Donald Duck", role:"Nachtwaker in de Kleurentoren", line:"Onhandig, met altijd pech", color:"#1f6fd1", init:"DD", keys:["donald_final"]},
+    },
+    lobbyScene:"duckstad", scene:"duckstad", sceneTitle:"Duckstad, in zwart-wit",
+    slides:[
+      {media:"duckstad", kicker:"Vroeg in de ochtend · Duckstad", title:"Paniek in Duckstad!",
+       text:"De stad wordt wakker en schrikt zich een hoedje. Alles is grijs: de huizen, de bomen, de lucht. Alle strips kunnen alleen nog in zwart-wit verschijnen. Wie heeft de kleuren gestolen?"},
+      {media:"toren", kicker:"Wat we weten", title:"De Kleurentoren is leeg",
+       facts:"Alle kleuren van Duckstad komen uit de Kleurentoren\nVannacht zijn alle kleurleidingen leeggelopen\nDe toren is van Dagobert Duck\nEr is één eend die nog wél in kleur is\nVijf verdachten, allemaal met een verhaal"},
+      {suspects:true, kicker:"De verdachten", title:"Wie heeft de kleuren?"},
+      {rules:true, kicker:"Jullie opdracht", title:"Breng de kleur terug", last:"Allebei klaar? Dan opent het dossier. Wie liet de kleuren verdwijnen, hoe, en waar zijn ze nu?"},
+    ],
+    dossier:[
+      {k:"k1", q:"Koppeling 1 · Wie liet de kleuren verdwijnen?", o:[["jongens", "De Zware Jongens"], ["magica", "Zwarte Magica"], ["guus", "Guus Geluk"], ["dagobert", "Dagobert Duck"], ["donald", "Donald Duck, per ongeluk"]]},
+      {k:"k2", q:"Koppeling 2 · Hoe?", o:[["spreuk", "Met de Grote Grijsspreuk"], ["goud", "Door de pot met goud uit de toren te stelen"], ["zuiger", "Met de Zuigmeester 3000 op stand MAX"], ["opkopen", "Door alle kleuren op te kopen"]]},
+      {k:"k3", q:"Koppeling 3 · Waar zijn de kleuren nu?", o:[["kluis", "In de kluis van de Bank van Duckstad"], ["vesuvius", "In de grot van Zwarte Magica"], ["kofferbak", "In een stofzuigerzak in een kofferbak"], ["pot", "In de pot goudverf van de Zware Jongens"]]},
+    ],
+    end:{media:"kofferbak", title:"De kleuren zijn terug!", text:"De volle zak is geleegd in de kleurentank. Duckstad, en alle strips, zijn weer in kleur."},
+    solvedPhone:"Hoera! Duckstad is weer in kleur. Kijk op het hoofdscherm voor het hele verhaal.",
+  },
 };
 const C = () => CASES[(S && S.case) || "sporthal"] || CASES.sporthal;
 const SUS = () => C().suspects;
@@ -222,7 +251,7 @@ const unlocked = k => S && S.unlocked.includes(k);
 
 // ---------- shared rendering helpers ----------
 function evidenceBody(e) {
-  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck", cctv4:"bos", cctv5:"camping"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
+  const media = /^cctv\d?$/.test(e.media || "") ? `<canvas data-cctv="${({cctv2:"atrium", cctv3:"deck", cctv4:"bos", cctv5:"camping", cctv6:"toren"})[e.media] || ""}" aria-label="Bewakingsbeelden"></canvas>` : (e.media && M.scenes[e.media] ? M.scenes[e.media] : "");
   let body;
   if (e.kind === "log") body = `<div class="doc log">${esc(e.body)}</div>`;
   else if (e.kind === "chat") body = `<div class="chatdoc">${e.body.split("\n").map(l => {
@@ -251,9 +280,9 @@ function suspectStatus(id) {
 // ---------- routing ----------
 function render(force) {
   if (force) lastKey = "";
-  if (!session) { document.body.dataset.case = ""; return home(); }
+  if (!session) { document.body.dataset.case = ""; document.body.dataset.phase = ""; M.sfx.theme = ""; return home(); }
   if (!S) { app.innerHTML = `<div class="center muted">Verbinden…</div>`; return; }
-  document.body.dataset.case = S.case || "sporthal";
+  document.body.dataset.case = S.case || "sporthal"; document.body.dataset.phase = S.phase || ""; M.sfx.theme = S.case === "duckstad" ? "comic" : "";
   if (session.role === "host") host(); else phone();
 }
 
@@ -262,8 +291,8 @@ function home() {
   if (code) return joinScreen(code);
   app.innerHTML = `<div class="tape"></div><div class="wrap stack">
     <a class="back" href="../">← Alle games</a>
-    <div class="hero"><h1>Detective</h1><div class="case">Vijf zaken · twee rechercheurs · één hoofdscherm</div>
-      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b>, de komische <b>De Blauwe Ster van de Nordlicht</b>, <b>Het Verdwenen Sprookje</b> of de familiezaak <b>Waar is oma Nelleke?</b>.</p></div>
+    <div class="hero"><h1>Detective</h1><div class="case">Zes zaken · twee rechercheurs · één hoofdscherm</div>
+      <p class="muted" style="font-size:17px;margin:14px 0 0">Twee rechercheurs, elk met hun eigen bewijs, verhoren de verdachten. Die worden gespeeld door AI en praten pas als je ze confronteert met wat niet klopt. Op het hoofdscherm kies je de zaak: <b>Moord in sporthal De Kolk</b>, <b>De Diamanten Kerstpiek</b>, de komische <b>De Blauwe Ster van de Nordlicht</b>, <b>Het Verdwenen Sprookje</b>, de familiezaak <b>Waar is oma Nelleke?</b> of de stripzaak <b>Paniek in Duckstad</b>.</p></div>
     <button class="choice" data-a="host"><span class="ic">📺</span><span><b>Hoofdscherm</b><span class="muted">Open dit op een laptop of tv. Iedereen in de kamer volgt hier de updates, beelden en verhoren, met geluid.</span></span></button>
     <button class="choice" data-a="join"><span class="ic">🕵️</span><span><b>Ik ben rechercheur</b><span class="muted">Open dit op je telefoon. Met twee rechercheurs: kies de Analist of de Ondervrager.</span></span></button>
   </div>`;
@@ -345,7 +374,7 @@ function hostBriefing() {
   const sl = C().slides[slide];
   let content;
   if (sl.suspects) content = `<div style="grid-column:1/-1" class="stack"><span class="kicker" style="color:var(--tape)">${sl.kicker}</span><h2>${sl.title}</h2>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px">${Object.values(SUS()).map(x => `<div class="card" style="text-align:center"><div style="width:110px;margin:0 auto">${M.portrait(x.init, x.color)}</div>
+    <div style="display:grid;grid-template-columns:repeat(${Object.keys(SUS()).length},1fr);gap:16px;margin-top:10px">${Object.values(SUS()).map(x => `<div class="card scard" style="text-align:center"><div style="width:110px;margin:0 auto">${M.portrait(x.init, x.color)}</div>
       <h3 style="font-size:24px;margin-top:10px">${esc(x.name)}</h3><div class="muted">${esc(x.role)}</div><p style="margin:8px 0 0;font-size:17px">${esc(x.line)}</p></div>`).join("")}</div></div>`;
   else if (sl.rules) content = `<div style="grid-column:1/-1" class="stack"><span class="kicker" style="color:var(--tape)">${sl.kicker}</span><h2>${sl.title}</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:8px;font-size:19px">
@@ -407,7 +436,7 @@ function hostRoom() {
 function hostEnd() {
   const s = S, ok = s.phase === "solved";
   if (!s.report && !reportAsked) { reportAsked = true; fn({action:"report", code:s.code, host:session.token}).then(load).catch(() => { reportAsked = false; }); }
-  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Wat er gebeurde|Waar het sprookje was|Waar Nelleke was|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
+  const rep = s.report ? esc(s.report).replace(/^(Conclusie|Reconstructie|Rol van de zaalbeheerder|Hoe het gebeurde|Waar de piek is|Wat er echt gebeurde|Waar Mila is|Wat er gebeurde|Waar het sprookje was|Waar Nelleke was|Waar de kleuren waren|Beoordeling van het team)$/gm, '<span class="h">$1</span>') : "";
   app.innerHTML = `<div class="tape"></div><div class="screen">${hostBar()}
     <div class="verdict ${ok ? "ok" : "no"}">${ok ? "Zaak opgelost" : "Zaak niet opgelost"}</div>
     <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start">

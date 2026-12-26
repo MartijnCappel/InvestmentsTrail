@@ -24,6 +24,61 @@ window.DTMedia = (() => {
   const label = (text, y = 58, size = 30) => `<g><path d="M${400 - text.length * size * .34 - 34} ${y - size + 2} H${400 + text.length * size * .34 + 34} l-14 ${size * .55} l14 ${size * .55} H${400 - text.length * size * .34 - 34} l14 ${-size * .55} Z" fill="#f3e6c6" stroke="${INK}" stroke-width="2.4"/><text x="400" y="${y + 6}" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="${size}" fill="${INK}">${text}</text></g>`;
 
   const scenes = {
+    duckstad: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaatje: een stad met huizen en een hoge toren vol gekleurde buizen, met een grote tekstballon: Waar zijn de kleuren?!">
+      <defs><pattern id="dot1" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".18"/></pattern></defs>
+      <rect width="800" height="450" fill="#7cc8f2"/><rect width="800" height="450" fill="url(#dot1)"/>
+      <circle cx="120" cy="90" r="46" fill="#ffd400" stroke="#111" stroke-width="5"/>
+      ${[[0, 250, 120, "#f26b5b"], [110, 210, 100, "#ffd400"], [200, 270, 90, "#6fcf73"], [520, 230, 110, "#f59e3b"], [620, 190, 90, "#e86aa0"], [700, 260, 100, "#6fa8ff"]].map(([x, y, w, c]) => `<g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="${x}" y="${y}" width="${w}" height="${450 - y}" fill="${c}"/><path d="M${x - 8} ${y} L${x + w / 2} ${y - 46} L${x + w + 8} ${y} Z" fill="#c0392b"/>${[0, 1].map(r => [0, 1].map(k => `<rect x="${x + 18 + k * (w / 2 - 6)}" y="${y + 28 + r * 60}" width="${w / 4}" height="32" fill="#fff8d6" stroke-width="4"/>`).join("")).join("")}</g>`).join("")}
+      <g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="330" y="90" width="140" height="360" fill="#e8e1d0"/><path d="M318 90 L400 20 L482 90 Z" fill="#c0392b"/>
+        <path d="M352 450 V110" stroke="#e3342f" stroke-width="16"/><path d="M400 450 V110" stroke="#ffd400" stroke-width="16"/><path d="M448 450 V110" stroke="#1f6fd1" stroke-width="16"/>
+        <path d="M352 450 V110 M400 450 V110 M448 450 V110" stroke-width="3" fill="none"/></g>
+      <g transform="translate(560 40)"><path d="M0 0 H220 Q236 0 236 16 V86 Q236 102 220 102 H70 L40 132 L46 102 H16 Q0 102 0 86 V16 Q0 0 16 0 Z" fill="#fff" stroke="#111" stroke-width="5"/><text x="118" y="44" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="32" fill="#111">WAAR ZIJN</text><text x="118" y="82" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="32" fill="#e3342f">DE KLEUREN?!</text></g>
+      <text x="230" y="170" font-family="Bangers, Impact, sans-serif" font-size="58" fill="#ffd400" stroke="#111" stroke-width="3" transform="rotate(-12 230 170)">SLUUURP!</text>
+      <rect x="4" y="4" width="792" height="442" fill="none" stroke="#111" stroke-width="8"/>
+    </svg>`,
+    toren: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaatje van de Kleurentoren: drie dikke kleurbuizen in rood, geel en blauw, met lege kleurmeters">
+      <defs><pattern id="dot2" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".15"/></pattern></defs>
+      <rect width="800" height="450" fill="#fff3c4"/><rect width="800" height="450" fill="url(#dot2)"/>
+      <g stroke="#111" stroke-width="6" stroke-linejoin="round">
+        ${[["#e3342f", 160], ["#ffd400", 400], ["#1f6fd1", 640]].map(([c, x]) => `<rect x="${x - 70}" y="120" width="140" height="210" rx="20" fill="${c}"/><rect x="${x - 40}" y="150" width="80" height="140" rx="10" fill="#fff"/><rect x="${x - 40}" y="270" width="80" height="20" rx="6" fill="${c}"/><path d="M${x} 330 V450" stroke="${c}" stroke-width="30"/><path d="M${x - 15} 330 V450 M${x + 15} 330 V450" stroke-width="4"/><path d="M${x} 120 V60 H${x + 60}" fill="none" stroke="${c}" stroke-width="22"/><circle cx="${x}" cy="220" r="0"/><text x="${x}" y="215" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="34" fill="#111" stroke="none">LEEG!</text>`).join("")}
+      </g>
+      <g transform="translate(20 20)"><rect width="330" height="50" fill="#ffd400" stroke="#111" stroke-width="5"/><text x="16" y="36" font-family="Bangers, Impact, sans-serif" font-size="30" fill="#111">DE KLEURENTOREN, 06:00</text></g>
+      <rect x="4" y="4" width="792" height="442" fill="none" stroke="#111" stroke-width="8"/>
+    </svg>`,
+    spreuk: `<svg viewBox="0 0 800 450" role="img" aria-label="Een opengeslagen spreukenboek met maanfasen en een tekening van een bloempot">
+      <rect width="800" height="450" fill="#3b2a52"/>
+      ${Array.from({length: 30}, (_, i) => `<circle cx="${(i * 137) % 800}" cy="${(i * 71) % 450}" r="${1 + i % 3}" fill="#fff" opacity=".6"/>`).join("")}
+      <g stroke="#111" stroke-width="5" stroke-linejoin="round"><path d="M80 70 Q240 40 400 80 V410 Q240 370 80 400 Z" fill="#f5e6c4"/><path d="M400 80 Q560 40 720 70 V400 Q560 370 400 410 Z" fill="#f5e6c4"/></g>
+      <text x="120" y="130" font-family="Bangers, Impact, sans-serif" font-size="34" fill="#6c3fa0">DE GROTE GRIJSSPREUK</text>
+      <text x="120" y="175" font-family="'Special Elite', monospace" font-size="19" fill="#222">Maakt een hele stad grijs.</text>
+      <text x="120" y="210" font-family="'Special Elite', monospace" font-size="19" fill="#c0392b">Werkt ALLEEN bij VOLLE MAAN!</text>
+      ${[0, 1, 2, 3].map(i => `<g transform="translate(${150 + i * 60} 290)"><circle r="20" fill="#fff8d6" stroke="#111" stroke-width="3"/>${i === 0 ? '<circle r="20" fill="#333"/>' : i === 1 ? '<path d="M0 -20 A20 20 0 0 1 0 20 Z" fill="#333"/>' : i === 2 ? '<path d="M0 -20 A20 20 0 0 0 0 20 A10 20 0 0 1 0 -20 Z" fill="#333"/>' : ''}</g>`).join("")}
+      <text x="150" y="345" text-anchor="middle" font-family="'Special Elite', monospace" font-size="15" fill="#222">vannacht</text><text x="330" y="345" text-anchor="middle" font-family="'Special Elite', monospace" font-size="15" fill="#222">nodig</text>
+      <g transform="translate(560 250)" stroke="#111" stroke-width="5" stroke-linejoin="round"><path d="M-60 -30 H60 L45 70 H-45 Z" fill="#d9773a"/><rect x="-70" y="-50" width="140" height="24" fill="#c2622a"/><path d="M-10 -50 Q-30 -110 -60 -120 M10 -50 Q30 -100 60 -110" fill="none" stroke="#2e9e4f" stroke-width="6"/></g>
+      <text x="560" y="370" text-anchor="middle" font-family="'Special Elite', monospace" font-size="16" fill="#222">bij nieuwe maan: hoed wordt bloempot</text>
+    </svg>`,
+    potjes: `<svg viewBox="0 0 800 450" role="img" aria-label="Een stripadvertentie met drie potjes kleur, rood, geel en blauw, en een prijsster: 10 cent">
+      <defs><pattern id="dot3" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".15"/></pattern></defs>
+      <rect width="800" height="450" fill="#ffe9a8"/><rect width="800" height="450" fill="url(#dot3)"/>
+      <text x="400" y="80" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="60" fill="#c0392b" stroke="#111" stroke-width="2.5">NIEUW! KLEURPOTJES!</text>
+      ${[["#e3342f", 220, "ROOD"], ["#ffd400", 400, "GEEL"], ["#1f6fd1", 580, "BLAUW"]].map(([c, x, l]) => `<g stroke="#111" stroke-width="5" stroke-linejoin="round"><rect x="${x - 60}" y="170" width="120" height="170" rx="18" fill="${c}"/><rect x="${x - 66}" y="140" width="132" height="36" rx="8" fill="#555"/><rect x="${x - 44}" y="220" width="88" height="56" fill="#fff"/><text x="${x}" y="258" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="28" fill="#111" stroke="none">${l}</text></g>`).join("")}
+      <g transform="translate(680 360) rotate(-12)"><path d="${Array.from({length: 24}, (_, i) => { const r = i % 2 ? 46 : 70, a = i * Math.PI / 12; return `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join(" ")} Z" fill="#e3342f" stroke="#111" stroke-width="5"/><text y="-4" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="30" fill="#fff">10 CENT</text><text y="24" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="18" fill="#fff">OP = OP!</text></g>
+      <text x="40" y="415" font-family="'Special Elite', monospace" font-size="18" fill="#222">Besteld: 04:40 · Gedrukt: 05:12 · Oplage: 1.000.000</text>
+      <rect x="4" y="4" width="792" height="442" fill="none" stroke="#111" stroke-width="8"/>
+    </svg>`,
+    kofferbak: `<svg viewBox="0 0 800 450" role="img" aria-label="Stripplaatje: een open kofferbak van een ouderwetse auto, met een barstende zak waar een regenboog aan kleuren uit spat">
+      <defs><pattern id="dot4" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#000" opacity=".15"/></pattern></defs>
+      <rect width="800" height="450" fill="#9fe0ff"/><rect width="800" height="450" fill="url(#dot4)"/>
+      ${["#e3342f", "#f59e3b", "#ffd400", "#2e9e4f", "#1f6fd1", "#6c3fa0"].map((c, i) => `<path d="M400 250 Q${250 - i * 20} ${40 + i * 10} ${60 + i * 40} ${120 + i * 30}" stroke="${c}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M400 250 Q${550 + i * 20} ${40 + i * 10} ${740 - i * 40} ${120 + i * 30}" stroke="${c}" stroke-width="26" fill="none" stroke-linecap="round"/>`).join("")}
+      <g stroke="#111" stroke-width="6" stroke-linejoin="round">
+        <path d="M160 330 Q160 260 240 250 H560 Q640 260 640 330 V390 H160 Z" fill="#e3342f"/><path d="M220 250 L250 150 H550 L580 250 Z" fill="#c92a2a"/>
+        <path d="M300 270 Q300 190 400 180 Q500 190 500 270 Z" fill="#c8c2b4"/><path d="M370 180 Q400 150 430 180" fill="none"/>
+        <circle cx="240" cy="395" r="40" fill="#222"/><circle cx="240" cy="395" r="16" fill="#ccc"/><circle cx="560" cy="395" r="40" fill="#222"/><circle cx="560" cy="395" r="16" fill="#ccc"/>
+        <rect x="360" y="320" width="80" height="30" fill="#fff8d6"/>
+      </g>
+      <text x="400" y="80" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="80" fill="#ffd400" stroke="#111" stroke-width="4">KLEUR!!</text>
+      <rect x="4" y="4" width="792" height="442" fill="none" stroke="#111" stroke-width="8"/>
+    </svg>`,
     camping: `<svg viewBox="0 0 800 450" role="img" aria-label="Een zonnige Spaanse camping met palmbomen en een camper met openstaande deur; er liggen een leesbril en een puzzel op het tafeltje">
       <defs><linearGradient id="fmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8e0"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient></defs>
       <rect width="800" height="450" fill="url(#fmsky)"/><circle cx="680" cy="80" r="42" fill="#ffd34d"/>
@@ -267,6 +322,11 @@ window.DTMedia = (() => {
   };
   // storybook portraits for the Sprookjesbos suspects (original characters)
   const SBP = {
+    ZJ: `<path d="M8 80 C10 64 16 58 24 58 C32 58 38 64 40 80 Z M40 80 C42 64 48 58 56 58 C64 58 70 64 72 80 Z" fill="#c0392b"/><path d="M24 80 C26 60 32 52 40 52 C48 52 54 60 56 80 Z" fill="#e3342f"/><circle cx="24" cy="46" r="9" fill="#f0c4a0"/><circle cx="56" cy="46" r="9" fill="#f0c4a0"/><circle cx="40" cy="38" r="11" fill="#f0c4a0"/><path d="M14 40 h20 M46 40 h20 M28 32 h24" stroke-width="3"/><text x="40" y="22" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="14" fill="#111" stroke="none">3x</text>`,
+    ZM: `<path d="M40 8 L46 30 L68 30 L50 44 L57 66 L40 52 L23 66 L30 44 L12 30 L34 30 Z" fill="#6c3fa0"/><path d="M54 14 a12 12 0 1 0 10 18 a9 9 0 1 1 -10 -18 Z" fill="#ffd400"/><path d="M26 70 L60 62" stroke-width="4"/><circle cx="62" cy="61" r="4" fill="#ffd400"/>`,
+    GG: `<g fill="#2e9e4f"><circle cx="30" cy="30" r="13"/><circle cx="50" cy="30" r="13"/><circle cx="30" cy="50" r="13"/><circle cx="50" cy="50" r="13"/></g><path d="M40 52 Q44 66 52 74" fill="none" stroke="#2e9e4f" stroke-width="5"/><path d="M40 52 Q44 66 52 74" fill="none"/>`,
+    DB: `<g fill="#ffd400"><ellipse cx="40" cy="62" rx="22" ry="7"/><ellipse cx="40" cy="52" rx="22" ry="7"/><ellipse cx="40" cy="42" rx="22" ry="7"/><ellipse cx="40" cy="32" rx="22" ry="7"/></g><text x="40" y="37" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="14" fill="#111" stroke="none">¢</text>`,
+    DD: `<path d="M8 50 Q8 14 40 14 Q72 14 72 50 Q72 64 58 64 H34 L22 76 L24 64 Q8 62 8 50 Z" fill="#fff"/><text x="40" y="50" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="26" fill="#1f6fd1" stroke="none">WAK!</text>`,
     OL: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#7fb0c9"/><path d="M26 60 l6 8 M44 62 l8 6 M54 72 l-6 6 M20 72 l6 4" stroke="#e86a3a" stroke-width="3"/><circle cx="40" cy="37" r="15" fill="#e6b590"/><path d="M25 33 Q26 18 40 18 Q54 18 55 33 Q50 24 40 25 Q30 24 25 33 Z" fill="#c9c9c9"/><circle cx="34" cy="37" r="5" fill="none" stroke-width="2.6"/><circle cx="46" cy="37" r="5" fill="none" stroke-width="2.6"/><path d="M39 37 h2"/><path d="M34 46 Q40 50 46 46" stroke-width="1.8"/>`,
     LE: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3a2e2a"/><path d="M34 54 L40 70 L46 54 Z" fill="#f3f3f3"/><circle cx="40" cy="38" r="15" fill="#efc6a2"/><path d="M24 36 Q22 16 42 17 Q58 18 56 34 Q50 22 36 26 Q28 28 24 36 Z" fill="#e2c26a"/><circle cx="34" cy="38" r="5" fill="none" stroke-width="1.6"/><circle cx="46" cy="38" r="5" fill="none" stroke-width="1.6"/><path d="M39 38 h2"/><path d="M34 45 Q40 43 46 45" stroke="#c9a24a" stroke-width="2.6"/><path d="M35 49 Q40 53 45 49" stroke-width="1.6"/>`,
     CH: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#3f9a6a"/><circle cx="30" cy="66" r="5" fill="#a33fa0" stroke="none"/><circle cx="50" cy="70" r="6" fill="#e86aa0" stroke="none"/><circle cx="42" cy="62" r="3" fill="#3a5ac9" stroke="none"/><path d="M22 44 Q16 20 40 18 Q64 20 58 44 Q62 56 56 60 Q52 46 52 40 L28 40 Q28 50 24 60 Q18 54 22 44 Z" fill="#4a2e22"/><circle cx="40" cy="38" r="14" fill="#f0c4a0"/><path d="M26 34 Q32 22 48 24 Q54 28 54 34 Q44 26 26 34 Z" fill="#4a2e22"/><circle cx="34" cy="38" r="5" fill="none" stroke-width="1.6"/><circle cx="46" cy="38" r="5" fill="none" stroke-width="1.6"/><path d="M39 38 h2"/><path d="M34 46 Q40 51 46 46" stroke-width="1.8"/>`,
@@ -276,7 +336,10 @@ window.DTMedia = (() => {
     FK: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#e7a9c4"/><path d="M28 56 Q40 64 52 56 L50 62 Q40 68 30 62 Z" fill="#c2367a"/><path d="M24 40 Q22 18 40 18 Q58 18 56 40 Q60 52 64 58 Q56 56 54 46" fill="#e8c35a"/><circle cx="40" cy="37" r="14" fill="#f3cfb0"/><path d="M26 32 Q36 20 54 30 Q50 22 40 21 Q28 22 26 32 Z" fill="#e8c35a"/><circle cx="35" cy="37" r="1.6" fill="#3a2716"/><circle cx="45" cy="37" r="1.6" fill="#3a2716"/><path d="M35 44 Q40 48 45 44" stroke-width="1.6"/><rect x="54" y="60" width="10" height="16" rx="2" fill="#a78bfa"/>`,
     IH: `<path d="M14 80 C16 60 26 54 40 54 C54 54 64 60 66 80 Z" fill="#2f4f7a"/><path d="M34 54 L40 66 L46 54" fill="#f3f0ea"/><path d="M24 44 Q20 18 40 18 Q60 18 56 44 Z" fill="#4a3226"/><circle cx="40" cy="37" r="14" fill="#efc6a2"/><path d="M26 34 Q30 20 44 22 Q54 24 55 34 Q46 26 26 34 Z" fill="#4a3226"/><rect x="31" y="33" width="8" height="6" rx="2" fill="none"/><rect x="41" y="33" width="8" height="6" rx="2" fill="none"/><path d="M39 36 h2"/><path d="M36 45 h8" stroke-width="1.6"/>`,
   };
-  const portrait = (initials, color) => SBP[initials]
+  const COMIC = ["ZJ", "ZM", "GG", "DB", "DD"];
+  const portrait = (initials, color) => COMIC.includes(initials)
+    ? `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="#fff8d6"/><circle cx="40" cy="40" r="36" fill="${color}" opacity=".22"/><g stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${SBP[initials]}</g><rect x="2" y="2" width="76" height="76" rx="15" fill="none" stroke="#111" stroke-width="4"/></svg>`
+    : SBP[initials]
     ? `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="#f1e3c3"/><circle cx="40" cy="40" r="34" fill="${color}" opacity=".18"/><g stroke="#3a2716" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SBP[initials]}</g><rect x="2" y="2" width="76" height="76" rx="15" fill="none" stroke="#3a2716" stroke-width="2.5"/></svg>`
     : `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="${color}"/><circle cx="40" cy="31" r="15" fill="rgba(0,0,0,.35)"/><path d="M12 80 C14 58 26 50 40 50 C54 50 66 58 68 80 Z" fill="rgba(0,0,0,.35)"/><text x="40" y="37" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-size="15" font-weight="700" fill="#fff">${initials}</text></svg>`;
 
@@ -286,6 +349,7 @@ window.DTMedia = (() => {
     if (variant === "deck") return cctvDeck(canvas);
     if (variant === "bos") return cctvBos(canvas);
     if (variant === "camping") return cctvCamping(canvas);
+    if (variant === "toren") return cctvToren(canvas);
     const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
     let raf = 0, t0 = performance.now();
     const LOOP = 14000;
@@ -464,6 +528,34 @@ window.DTMedia = (() => {
     return () => cancelAnimationFrame(raf);
   }
 
+
+  // CCTV clip for the Duckstad case: the colour hall; three burly silhouettes with a pot, then a hose snakes in and the colours drain
+  function cctvToren(canvas) {
+    const ctx = canvas.getContext("2d"), W = canvas.width = 640, H = canvas.height = 360;
+    let raf = 0; const t0 = performance.now(), LOOP = 14000;
+    const cols = ["#e3342f", "#ffd400", "#1f6fd1"];
+    function frame(now) {
+      const s = ((now - t0) % LOOP) / 1000;
+      const drain = Math.max(0, Math.min(1, (s - 9) / 3));
+      ctx.fillStyle = "#d8d2c4"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#b8b2a4"; ctx.fillRect(0, 280, W, 80);
+      cols.forEach((c, i) => { const x = 160 + i * 160; ctx.fillStyle = "#555"; ctx.fillRect(x - 24, 40, 48, 240); ctx.fillStyle = c; ctx.globalAlpha = 1 - drain; ctx.fillRect(x - 18, 46 + 228 * drain, 36, 228 * (1 - drain)); ctx.globalAlpha = 1; });
+      if (s > 1 && s < 5.5) { const x = s < 3.5 ? -60 + (s - 1) * 120 : 240 - (s - 3.5) * 200; for (let k = 0; k < 3; k++) { const px = x - k * 46; ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(px, 214, 16, 0, 7); ctx.fill(); ctx.fillRect(px - 20, 230, 40, 56); }
+        ctx.fillStyle = "#d4a017"; ctx.fillRect(x + 20, 236, 34, 30); ctx.fillStyle = "#111"; ctx.font = "bold 10px monospace"; ctx.fillText("GOUD", x + 22, 254); }
+      if (s > 7) { const len = Math.min(1, (s - 7) / 2); ctx.strokeStyle = "#444"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(W + 10, 300);
+        for (let t = 0; t <= len; t += .05) ctx.lineTo(W + 10 - t * 340, 300 - Math.sin(t * 9 + s * 3) * 30 - t * 60); ctx.stroke(); }
+      const img = ctx.getImageData(0, 0, W, H), d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 34; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+      ctx.putImageData(img, 0, 0);
+      const t = Math.floor(s < 6 ? 2 * 3600 + 10 * 60 + s * 140 : 3 * 3600 + (s - 6) * 30);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 18px IBM Plex Mono, monospace"; ctx.fillText(`0${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`, 16, 30);
+      ctx.font = "14px IBM Plex Mono, monospace"; ctx.fillText("KLEURENTOREN · ZAAL 1", 16, 52);
+      if (Math.floor(s * 2) % 2) { ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(W - 30, 26, 7, 0, 7); ctx.fill(); }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }
+
   // ---------- sound (Web Audio, made on the fly) ----------
   let ac = null, muted = false;
   const audio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") ac.resume(); return ac; };
@@ -481,17 +573,32 @@ window.DTMedia = (() => {
     const s = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter();
     f.type = "bandpass"; f.frequency.value = 1800; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(a.destination); s.start();
   }
+  let theme = "";
+  const slide = (f1, f2, start, dur, vol = .12) => tone(f1, start, dur, "sine", vol, f2);
+  const quack = (start = 0) => { tone(420, start, .16, "sawtooth", .09, 260); tone(840, start, .12, "square", .03, 500); };
+  const boing = (start = 0) => { tone(180, start, .5, "sine", .2, 520); tone(520, start + .12, .4, "triangle", .06, 260); };
+  const comic = {
+    siren() { slide(300, 1400, 0, .7); slide(1400, 300, .75, .7); boing(1.6); quack(2.3); quack(2.55); },
+    ping() { boing(); },
+    message() { [quack, boing, () => slide(500, 1200, 0, .25, .08), () => slide(1000, 300, 0, .3, .08)][Math.floor(Math.random() * 4)](0); },
+    breakthrough() { noise(.25, .1); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2 + i * .07, .9, "square", .05)); slide(400, 1600, .2, .6, .08); },
+    alarm() { for (let i = 0; i < 4; i++) quack(i * .22); },
+    static() { noise(.8, .06); slide(1200, 200, .1, .8, .06); },
+    solved() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .12, .5, "square", .06)); boing(1); quack(1.4); quack(1.6); },
+    failed() { slide(600, 120, 0, 1.4, .1); quack(1.5); },
+  };
   const sfx = {
+    get theme() { return theme; }, set theme(v) { theme = v; },
     unlock() { audio(); },
-    siren() { for (let i = 0; i < 4; i++) { tone(660, i * .9, .45, "sawtooth", .05, 880); tone(880, i * .9 + .45, .45, "sawtooth", .05, 660); } },
-    ping() { tone(988, 0, .25, "sine", .14); tone(1319, .09, .35, "sine", .1); },
-    message() { tone(520, 0, .09, "triangle", .07); },
-    breakthrough() { [392, 494, 587, 784].forEach((f, i) => tone(f, i * .08, 1.4, "triangle", .1)); tone(98, 0, 1.6, "sine", .2); },
-    alarm() { for (let i = 0; i < 3; i++) tone(440, i * .35, .25, "square", .06); },
+    siren() { if (theme === "comic") return comic.siren(); for (let i = 0; i < 4; i++) { tone(660, i * .9, .45, "sawtooth", .05, 880); tone(880, i * .9 + .45, .45, "sawtooth", .05, 660); } },
+    ping() { if (theme === "comic") return comic.ping(); tone(988, 0, .25, "sine", .14); tone(1319, .09, .35, "sine", .1); },
+    message() { if (theme === "comic") return comic.message(); tone(520, 0, .09, "triangle", .07); },
+    breakthrough() { if (theme === "comic") return comic.breakthrough(); [392, 494, 587, 784].forEach((f, i) => tone(f, i * .08, 1.4, "triangle", .1)); tone(98, 0, 1.6, "sine", .2); },
+    alarm() { if (theme === "comic") return comic.alarm(); for (let i = 0; i < 3; i++) tone(440, i * .35, .25, "square", .06); },
     heartbeat() { tone(60, 0, .18, "sine", .35); tone(55, .22, .2, "sine", .28); },
-    static() { noise(1.2, .06); },
-    solved() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, 1.2, "triangle", .12)); },
-    failed() { [392, 370, 349, 262].forEach((f, i) => tone(f, i * .3, .9, "sawtooth", .05)); },
+    static() { if (theme === "comic") return comic.static(); noise(1.2, .06); },
+    solved() { if (theme === "comic") return comic.solved(); [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, 1.2, "triangle", .12)); },
+    failed() { if (theme === "comic") return comic.failed(); [392, 370, 349, 262].forEach((f, i) => tone(f, i * .3, .9, "sawtooth", .05)); },
     get muted() { return muted; }, set muted(v) { muted = v; },
   };
   return {scenes, portrait, cctv, sfx};

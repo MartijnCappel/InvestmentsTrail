@@ -12,6 +12,8 @@ export const STYLE = `Spelregels voor jou:
 export const INNOCENT = `- Je bent niet de dader en je weet niet wie het wel is. Wijs niemand aan als dader.`;
 export const GUILTY = `- Je bent schuldig, maar je bekent nooit meer dan wat bij "Wat je nu hebt toegegeven" staat. Lieg overtuigend en blijf kalm; geef geen hints over wat je verbergt.`;
 
+import { CASE_DUCKSTAD, DUCKSTAD, TRUTH_DUCKSTAD } from "./duckstad.ts";
+
 export type Suspect = { name: string; guilty?: boolean; persona: string; hides: string; lines: string[]; confess: Record<string, string>; breakLine: Record<string, string> };
 export const SPORTHAL: Record<string, Suspect> = {
   ruben: {
@@ -425,6 +427,10 @@ export const CASES: Record<string, { intro: string; suspects: Record<string, Sus
     title: "de ontvoering van oma Nelleke in Spanje (schrijf het rapport met een warme, grappige knipoog naar de familie)",
     solvedLine: "Het team ontrafelde het netwerk achter de ontvoering: Ramón Ortega, Olofs oude leverancier uit 1989, met zijn zoon Javier, neef Sergio en Ria. Het ging om een oude schuld van Olof. Nelleke werd bevrijd uit Casa Tulipán bij Jávea.",
     h2: "Wat er gebeurde", h3: "Waar Nelleke was", t3: "Nelleke zat in Casa Tulipán, de half verbouwde finca van Ramón bij Jávea. Ze was gezond, scherp, en had de ontvoerders al twee dagen verbeterd." },
+  duckstad: { intro: CASE_DUCKSTAD, suspects: DUCKSTAD, truth: TRUTH_DUCKSTAD, heads: `"Conclusie", "Wat er gebeurde", "Waar de kleuren waren", "Beoordeling van het team"`,
+    title: "de verdwenen kleuren van Duckstad (schrijf het rapport vrolijk, als een stripverhaal, met uitroepen)",
+    solvedLine: "Het team ontdekte dat nachtwaker Donald Duck per ongeluk alle kleuren van Duckstad opzoog met de Zuigmeester 3000 op stand MAX. De kleuren zaten in de stofzuigerzak in zijn kofferbak.",
+    h2: "Wat er gebeurde", h3: "Waar de kleuren waren", t3: "Alle kleuren van Duckstad zaten in een volle stofzuigerzak in de kofferbak van Donalds auto. De zak is geleegd in de kleurentank, en Duckstad is weer in kleur." },
 };
 
 export const NOT_RELEVANT = ["En? Wat heeft dat met mij te maken?", "Dat zegt me niks. Waar wilt u naartoe?", "Daar weet ik niks van, sorry.", "Mooi papiertje. Maar ik zie niet wat ik daarmee moet."];
