@@ -196,7 +196,7 @@ const CASES = {
 const C = () => CASES[(S && S.case) || "sporthal"] || CASES.sporthal;
 const SUS = () => C().suspects;
 const KIND_ICON = {log:"🧾", chat:"💬", mail:"✉️", doc:"📄", video:"🎥", photo:"📷"};
-const REASON = {code:"Die code bestaat niet.", name:"Vul je naam in.", full:"Er zijn al twee rechercheurs.", taken:"Die rol is al gekozen.", started:"Het spel is al begonnen.",
+const REASON = {code:"Die code bestaat niet.", name:"Vul je naam in.", full:"Er doen al acht rechercheurs mee.", taken:"Die rol is al gekozen.", started:"Het spel is al begonnen.",
   roles:"Beide rollen moeten gekozen zijn.", busy:"Die verdachte is nog aan het antwoorden.", phase:"Dat kan nu niet.", evidence:"Dat bewijs heb jij niet.",
   limit:"Het maximum aantal vragen voor dit spel is bereikt.", empty:"Typ een vraag of kies een bewijsstuk.", error:"Er ging iets mis. Probeer het nog eens."};
 
@@ -342,19 +342,19 @@ function hostBar(extra) {
 }
 
 function hostLobby() {
-  const s = S, byRole = r => s.players.find(p => p.role === r);
+  const s = S, byRole = r => s.players.find(p => p.role === r), namesOf = r => s.players.filter(p => p.role === r).map(p => esc(p.name)).join(", ");
   if (aiStatus === null) { aiStatus = "loading"; fn({action:"status"}).then(r => { aiStatus = r && r.ai ? "on" : "off"; render(true); }).catch(() => { aiStatus = "off"; render(true); }); }
   const ready = byRole("A") && byRole("B");
   app.innerHTML = `<div class="tape"></div><div class="screen">${hostBar(aiStatus === "on" ? `<span class="pill ok">AI-verdachten actief</span>` : aiStatus === "off" ? `<span class="pill warn">AI niet ingesteld: standaardteksten</span>` : "")}
     <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:24px;flex:1;align-items:start">
       <div class="card stack" style="padding:24px">
         <div class="spread" style="align-items:flex-start">
-          <div><p class="muted" style="margin:0;font-size:19px">Twee rechercheurs gezocht. Scan de QR-code met je telefoon, of kies <b>Ik ben rechercheur</b> en vul in:</p>
+          <div><p class="muted" style="margin:0;font-size:19px">Rechercheurs gezocht: minstens één per rol, met meer spelers deel je een rol. Scan de QR-code met je telefoon, of kies <b>Ik ben rechercheur</b> en vul in:</p>
             <div class="joincode" style="margin-top:10px">${esc(s.code)}</div></div>
           <div class="qr" id="qr" aria-label="QR-code om mee te doen"></div>
         </div>
         <div class="slots" style="margin-top:8px">${["A", "B"].map(r => { const p = byRole(r); return `<div class="slot ${p ? "filled" : ""}"><div style="font-size:34px">${ROLES[r].icon}</div><h3>${ROLES[r].name}</h3>
-          <p class="muted" style="margin:6px 0 10px;font-size:14px">${C().roles[r]}</p>${p ? `<b style="font-size:20px;color:var(--tape)">${esc(p.name)}</b>` : `<span class="muted">nog vrij</span>`}</div>`; }).join("")}</div>
+          <p class="muted" style="margin:6px 0 10px;font-size:14px">${C().roles[r]}</p>${p ? `<b style="font-size:20px;color:var(--tape)">${namesOf(r)}</b>` : `<span class="muted">nog vrij</span>`}</div>`; }).join("")}</div>
         ${s.players.filter(p => !p.role).length ? `<p class="muted" style="margin:0">Aangemeld, nog zonder rol: ${s.players.filter(p => !p.role).map(p => esc(p.name)).join(", ")}</p>` : ""}
       </div>
       <div class="stack">
@@ -411,7 +411,7 @@ function hostRoom() {
   const dossier = s.phase === "dossier";
   app.innerHTML = `<div class="tape"></div><div class="screen fit">
     <div class="sbar"><div class="brand"><div><h1>Detective</h1><div class="sub">${esc(C().title)}</div></div></div>
-      <div class="row"><span class="pill">Doorbraken <b style="color:var(--tape)">${s.unlocked.length}/5</b></span>
+      <div class="row"><span class="pill">Code <b style="letter-spacing:.12em;color:var(--tape)">${esc(S.code)}</b></span><span class="pill">Doorbraken <b style="color:var(--tape)">${s.unlocked.length}/5</b></span>
         ${dossier ? `<span class="pill warn">DOSSIER GEOPEND</span>` : ""}<span class="timer ${low ? "low" : ""}" data-timer>${mmss(left())}</span>
         ${muteBtn()}<button class="btn small ghost" data-a="leave">Stoppen</button></div></div>
     <div class="sgrid">
@@ -486,12 +486,13 @@ function phone() {
   const top = `<div class="ptop"><div class="spread"><span class="kicker">${esc(me.name)}${me.role ? " · " + ROLES[me.role].short : ""}</span>
     <div class="row">${s.ends_at && (s.phase === "investigate" || s.phase === "dossier") ? `<span class="pill" data-timer>${mmss(left())}</span>` : ""}<button class="btn small ghost" data-a="leave">Verlaten</button></div></div></div>`;
   let main = "", tabs = false;
-  if (s.phase === "lobby") {
+  const late = !me.role && !["lobby", "solved", "failed"].includes(s.phase);
+  if (s.phase === "lobby" || late) {
     main = `<div class="stack"><h2 style="font-size:30px;text-transform:uppercase;letter-spacing:.04em">Kies je rol</h2>
-      <p class="muted" style="margin:0">Jullie zijn met z'n tweeën. Elke rol heeft ander bewijs, dus je hebt elkaar nodig.</p>
-      <div class="rolecards">${["A", "B"].map(r => { const other = s.players.find(p => p.role === r && p.id !== me.id);
-        return `<button class="rolecard" data-a="role" data-r="${r}" aria-pressed="${me.role === r}" ${other ? "disabled" : ""}><div style="font-size:30px">${ROLES[r].icon}</div><h3>${ROLES[r].name}</h3>
-          <p class="muted" style="margin:6px 0 0">${C().roles[r]}</p>${other ? `<p style="margin:8px 0 0;font-weight:700">Gekozen door ${esc(other.name)}</p>` : me.role === r ? `<p style="margin:8px 0 0;font-weight:700;color:var(--tape)">Dit ben jij ✓</p>` : ""}</button>`; }).join("")}</div>
+      <p class="muted" style="margin:0">${late ? "Het onderzoek is al bezig. Kies een rol en help je collega's: je ziet meteen het bewijs van die rol." : "Elke rol heeft ander bewijs, dus je hebt elkaar nodig. Met meer spelers mag je een rol delen."}</p>
+      <div class="rolecards">${["A", "B"].map(r => { const others = s.players.filter(p => p.role === r && p.id !== me.id);
+        return `<button class="rolecard" data-a="role" data-r="${r}" aria-pressed="${me.role === r}"><div style="font-size:30px">${ROLES[r].icon}</div><h3>${ROLES[r].name}</h3>
+          <p class="muted" style="margin:6px 0 0">${C().roles[r]}</p>${me.role === r ? `<p style="margin:8px 0 0;font-weight:700;color:var(--tape)">Dit ben jij ✓</p>` : ""}${others.length ? `<p style="margin:8px 0 0;font-weight:700">${me.role === r ? "Samen met" : "Gekozen door"} ${others.map(p => esc(p.name)).join(", ")}</p>` : ""}</button>`; }).join("")}</div>
       ${me.role ? `<p class="muted" style="text-align:center;margin:0">Wacht tot het hoofdscherm de briefing start.</p>` : ""}</div>`;
   } else if (s.phase === "briefing") {
     main = `<div class="card bigmsg stack"><div class="e">📺</div><h2 style="font-size:28px">Kijk naar het hoofdscherm</h2><p class="muted" style="margin:0">De briefing loopt. Daarna krijg je hier je dossier.</p></div>
@@ -562,9 +563,9 @@ function phoneEvidenceDetail() {
 function phoneDossierWait() {
   const mine = S.ready.includes(S.me.role), other = S.me.role === "A" ? "B" : "A";
   return `<div class="stack"><h2 style="font-size:26px;text-transform:uppercase">Dossier</h2>
-    <div class="card stack"><p style="margin:0">Denken jullie te weten wat er gebeurd is? Het dossier opent pas als <b>jullie allebei</b> op de knop drukken. Daarna leggen jullie tegelijk drie koppelingen vast:</p>
+    <div class="card stack"><p style="margin:0">Denken jullie te weten wat er gebeurd is? Het dossier opent pas als <b>van elke rol iemand</b> op de knop drukt. Daarna leggen jullie tegelijk drie koppelingen vast:</p>
       <ol style="margin:0;padding-left:20px">${C().dossier.map(d => `<li>${esc(d.q.split("· ")[1])}</li>`).join("")}</ol>
-      <p class="muted" style="margin:0">Een koppeling telt alleen als jullie allebei goed zitten. Je hebt drie pogingen.</p></div>
+      <p class="muted" style="margin:0">Een koppeling telt alleen als iedereen die inlevert goed zit. Je hebt drie pogingen.</p></div>
     <div class="row"><span class="pill ${mine ? "ok" : ""}">Jij: ${mine ? "klaar ✓" : "nog niet"}</span><span class="pill ${S.ready.includes(other) ? "ok" : ""}">${ROLES[other].short}: ${S.ready.includes(other) ? "klaar ✓" : "nog niet"}</span></div>
     <button class="btn ${mine ? "" : "primary"} big block" data-a="ready">${mine ? "Toch nog niet klaar" : "Ik ben klaar: open het dossier"}</button></div>`;
 }
